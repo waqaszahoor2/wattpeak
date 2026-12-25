@@ -37,7 +37,7 @@ def main():
         f"{r['hourly_feature_rows']:,} | {r['xgboost_train_seconds']} | "
         f"{r['xgboost_inference_10k_seconds']} | {r['peak_rss_mb_process']} |"
         for r in scale["results"])
-    report = f"""# WattPeak P53
+    report = f"""# WattPeak
 
 ## Household Electricity Load Forecasting and Peak Detection
 
@@ -140,7 +140,7 @@ splitting, metrics and hourly aggregation (`pytest -q`).
 """
     (ROOT / "reports" / "REPORT.md").write_text(report, encoding="utf-8")
 
-    phase_log = f"""# Phase log — WattPeak P53
+    phase_log = f"""# Phase log — WattPeak
 
 | Phase | Objective | Evidence | Status |
 |---|---|---|---|
@@ -156,9 +156,9 @@ splitting, metrics and hourly aggregation (`pytest -q`).
 """
     (ROOT / "reports" / "PHASE_LOG.md").write_text(phase_log, encoding="utf-8")
 
-    presentation = f"""# WattPeak P53 — presentation outline
+    presentation = f"""# WattPeak — presentation outline
 
-1. Title: WattPeak P53 — Household Electricity Load Forecasting and
+1. Title: WattPeak — Household Electricity Load Forecasting and
    Peak Detection. Waqas Zahoor, 2023-UAM-4658.
 2. Problem: forecast consumption, detect peaks, prove scalability.
 3. Dataset: {audit['rows']:,} minute readings, one household,

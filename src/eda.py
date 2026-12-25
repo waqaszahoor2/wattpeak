@@ -1,4 +1,4 @@
-"""Exploratory analysis summaries + charts for WattPeak P53."""
+"""Exploratory analysis summaries + charts for WattPeak."""
 from __future__ import annotations
 
 import json

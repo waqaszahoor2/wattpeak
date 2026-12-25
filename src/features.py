@@ -1,4 +1,4 @@
-"""Hourly aggregation and leakage-safe feature engineering for WattPeak P53."""
+"""Hourly aggregation and leakage-safe feature engineering for WattPeak."""
 from __future__ import annotations
 
 import numpy as np

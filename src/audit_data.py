@@ -1,4 +1,4 @@
-"""Phase 2 data-quality audit for WattPeak P53.
+"""Phase 2 data-quality audit for WattPeak.
 
 Reads the raw UCI file, verifies structure, timestamps, missing values,
 duplicates and ranges, and writes results/data_audit.json.

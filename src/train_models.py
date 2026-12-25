@@ -1,4 +1,4 @@
-"""Train and evaluate WattPeak P53 forecasting + peak detection.
+"""Train and evaluate WattPeak forecasting + peak detection.
 
 Models (identical chronological test conditions):
 persistence, seasonal naive (24h), seasonal naive (168h), Ridge,
@@ -156,7 +156,7 @@ def main() -> None:
     threshold = float(train_hourly.quantile(0.95))
 
     output = {
-        "project": "WattPeak P53",
+        "project": "WattPeak",
         "subtitle": "Household Electricity Load Forecasting and Peak Detection",
         "student": "Waqas Zahoor", "registration": "2023-UAM-4658",
         "peak_threshold_kw_train_p95": round(threshold, 4),
