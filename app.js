@@ -431,12 +431,12 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
   if(slot&&result)slot.appendChild(result);
   const start=e=>{e.preventDefault();showScreen(1)};
   document.querySelector('#hero-start')?.addEventListener('click',start);
-  const popup=document.querySelector('#how-popup');
-  const openHow=e=>{e.preventDefault();e.stopPropagation();popup.hidden=false;popup.removeAttribute('hidden');popup.style.display='flex';popup.style.opacity='1';popup.classList.add('open')};
-  const closeHow=()=>{popup.classList.remove('open');popup.style.opacity='0';setTimeout(()=>{popup.hidden=true;popup.style.display='none'},450)};
+  const getPopup=()=>document.querySelector('#how-popup');
+  const openHow=e=>{e.preventDefault();e.stopPropagation();const popup=getPopup();if(!popup)return;popup.hidden=false;popup.removeAttribute('hidden');popup.style.display='flex';popup.style.opacity='1';popup.classList.add('open')};
+  const closeHow=()=>{const popup=getPopup();if(!popup)return;popup.classList.remove('open');popup.style.opacity='0';setTimeout(()=>{popup.hidden=true;popup.style.display='none'},450)};
   const howBtn=document.querySelector('#how-open');if(howBtn){howBtn.addEventListener('click',openHow);howBtn.onclick=openHow}
   document.querySelector('#how-close')?.addEventListener('click',closeHow);
-  popup?.addEventListener('click',e=>{if(e.target===popup)closeHow()});
+  document.addEventListener('click',e=>{if(e.target&&e.target.id==='how-popup')closeHow()});
   document.querySelector('#how-start')?.addEventListener('click',()=>{closeHow();showScreen(1)});
   const goHome=()=>{document.body.classList.remove('app-mode');window.scrollTo({top:0,behavior:'instant'})};
   document.querySelector('#home-btn')?.addEventListener('click',goHome);
