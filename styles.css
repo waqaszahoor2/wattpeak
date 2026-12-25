@@ -75,3 +75,22 @@ summary{cursor:pointer;padding:10px 0}
   section{padding:20px}
   .appliance{grid-template-columns:1fr 1fr}
 }
+
+/* First-visit welcome popup */
+.welcome-backdrop{position:fixed;inset:0;z-index:50;background:rgba(6,12,22,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+.welcome-backdrop[hidden]{display:none}
+.welcome{position:relative;background:#fff;color:var(--ink);width:100%;max-width:520px;border-radius:16px;padding:30px;box-shadow:0 24px 60px rgba(0,0,0,.35);max-height:92vh;overflow:auto}
+.welcome-close{position:absolute;top:14px;right:14px;border:0;background:#eef1f4;color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:15px}
+.welcome-head{display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}
+.welcome-head h2{margin:0;font-size:1.45rem}
+.welcome-head p{margin:2px 0 0;color:var(--soft)}
+.welcome-steps{list-style:none;margin:20px 0;padding:0;display:grid;gap:18px}
+.welcome-steps li{display:flex;gap:14px;align-items:flex-start}
+.welcome-steps span{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.welcome-steps b{display:block;font-size:1.05rem}
+.welcome-steps p{margin:2px 0 0;color:var(--soft)}
+.welcome-note{color:var(--soft);font-size:.95rem;margin:0 0 20px}
+.welcome-actions{display:flex;gap:12px}
+.welcome-skip{flex:1;cursor:pointer;background:#fff;border:1px solid #cbd5e1;color:var(--ink);border-radius:10px;padding:15px;font-size:17px;font-weight:600}
+.welcome-start{flex:2;cursor:pointer;background:var(--orange);border:0;color:#fff;border-radius:10px;padding:15px;font-size:17px;font-weight:800}
+@media(max-width:560px){.welcome{padding:24px 20px}.welcome-actions{flex-direction:column-reverse}}

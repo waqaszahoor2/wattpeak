@@ -166,3 +166,21 @@ document.querySelector('#lang-en').onclick=()=>setLang('en');
   }
   setLang('ur');
 })();
+
+/* First-visit welcome popup: shows once, Skip or Get started both remember */
+(function(){
+  const box=document.querySelector('#welcome');
+  if(!box) return;
+  let seen=false; try{seen=localStorage.getItem('wattpeak-welcome-seen')==='1'}catch(e){}
+  if(!seen) box.hidden=false;
+  const close=(go)=>{
+    box.hidden=true;
+    try{localStorage.setItem('wattpeak-welcome-seen','1')}catch(e){}
+    if(go) document.querySelector('#forecast')?.scrollIntoView({behavior:'smooth'});
+  };
+  document.querySelector('#welcome-skip').onclick=()=>close(false);
+  document.querySelector('#welcome-start').onclick=()=>close(true);
+  document.querySelector('#welcome-close').onclick=()=>close(false);
+  box.addEventListener('click',e=>{if(e.target===box)close(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close(false)});
+})();
