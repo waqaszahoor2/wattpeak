@@ -232,3 +232,5 @@ body.app-mode .hero{display:none!important}
 .hero-actions .cta:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
 @media(max-width:640px){.hero-actions{flex-direction:column}.hero-actions .cta{width:100%}}
 @media(prefers-reduced-motion:reduce){.hero-actions .cta,.hero-actions .cta::after{transition:none!important}}
+.home-btn{border:1px solid var(--line,#cbd5e1);background:transparent;color:inherit;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;margin-right:6px}
+#how-popup{z-index:90}
