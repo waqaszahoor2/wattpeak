@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WattPeak — Apke ghar ki bijli, pehle se samjhen</title>
-<meta name="description" content="WattPeak: normal user ke liye bijli forecast. Apna bill ya appliances add karen, system aapke ghar ke pattern par seekh kar kal ki bijli, peak time aur andazan bill batata hai. Pakistan ya kisi bhi country mein.">
+<title>WattPeak — Tomorrow's electricity, known today</title>
+<meta name="description" content="WattPeak: upload your electricity bill and see tomorrow's units, peak time and estimated bill.">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,10 +14,9 @@
   <nav class="topbar">
     <a class="brand" href="#"><img src="logo.svg" alt="WattPeak logo" width="44" height="44"><span>WattPeak</span></a>
     
-  <button id="menu-btn" aria-label="Settings"><span></span><span></span><span></span></button>
+  <button type="button" id="menu-btn" aria-expanded="false" aria-controls="settings-panel" aria-label="Settings"><span></span><span></span><span></span></button>
   </nav>
   <div class="hero-copy">
-    <p class="kicker" data-ur="Ghar ki bijli forecast" data-en="Home electricity forecast">Ghar ki bijli forecast</p>
     <h1 data-ur="Kal ki bijli, aaj janen." data-en="Tomorrow's electricity, known today.">Kal ki bijli, aaj janen.</h1>
     <p class="subtitle" data-ur="Bill add karen. Peak time aur andazan bill dekhen." data-en="Add your bill. See peak time and estimated bill.">Bill add karen. Peak time aur andazan bill dekhen.</p>
     <div class="hero-actions">
@@ -176,7 +175,7 @@
     <canvas id="chart" width="1100" height="340" aria-label="Actual versus predicted hourly load chart"></canvas>
     <p class="small"><span class="swatch actual"></span> Actual kW &nbsp; <span class="swatch predicted"></span> Predicted kW</p>
     <h3>Peak detection</h3><div id="peak-table">Loading…</div>
-    <h3 id="household-v2" data-ur="Ghar wala model — dobara train, behtar results" data-en="Household model — retrained, better results">Ghar wala model — dobara train, behtar results</h3>
+    <h3 id="household-v2" data-ur="Ghar wala model v2 — latest results" data-en="Household model v2 — latest results">Ghar wala model v2 — latest results</h3>
     <table><thead><tr><th>Target</th><th>MAE</th><th>RMSE</th><th>MSE</th><th>R²</th><th>WAPE</th><th>Accuracy (100−WAPE)</th></tr></thead><tbody>
     <tr><td>Next 1 hour</td><td>0.3002 kW</td><td>0.4616</td><td>0.2131</td><td>0.652</td><td>28.29%</td><td>71.7%</td></tr>
     <tr><td>Next 24 hours</td><td>0.4193 kW</td><td>0.6140</td><td>0.3770</td><td>0.384</td><td>39.52%</td><td>60.5%</td></tr>

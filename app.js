@@ -1,3 +1,4 @@
+function safeParse(s){try{return JSON.parse(s||'null')}catch(e){return null}}
 let RESULTS=null;
 const fmt=(v,d=3)=>v===null||v===undefined?'—':Number(v).toLocaleString(undefined,{maximumFractionDigits:d});
 function table(headers,rows){return `<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`}
@@ -123,10 +124,10 @@ function runPersonal(){
   const dailyUnits=next24.reduce((s,r)=>s+r.kw,0);
   const peak=next24.reduce((a,b)=>b.kw>a.kw?b:a);
   const apps=readAppliances().sort((a,b)=>b.watt*b.hours-a.watt*a.hours);
-  LAST={dailyUnits,peakHour:peak.hour,peakKw:peak.kw,rate,cur,topAppliance:apps[0]?.name||'AC',source:trained.source,n:trained.n};
+  LAST={dailyUnits,monthlyCost:0,peakHour:peak.hour,peakKw:peak.kw,rate,cur,topAppliance:apps[0]?.name||'AC',source:trained.source,n:trained.n};
   const money=v=>`${cur} ${v.toLocaleString(undefined,{maximumFractionDigits:0})}`;
   const slab=slabBill(document.querySelector('#country').value,document.querySelector('#bill-type')?.value||'home',dailyUnits*30);
-  const monthlyCost=slab.cost!==null?slab.cost:dailyUnits*30*rate;
+  const monthlyCost=slab.cost!==null?slab.cost:dailyUnits*30*rate;LAST.monthlyCost=monthlyCost;
   const slabEl=document.querySelector('#slab-info');if(slabEl)slabEl.textContent=slab.note;
   document.querySelector('#personal-cards').innerHTML=[
     [dailyUnits.toFixed(1)+' '+T[LANG].units,T[LANG].tomorrow],
@@ -148,7 +149,7 @@ document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
   if(!LAST){runPersonal();if(!LAST)return}
   const money=v=>`${LAST.cur} ${v.toLocaleString(undefined,{maximumFractionDigits:0})}`;
   document.querySelector('#answer').textContent=
-    ch.dataset.q==='bill'?T[LANG].billAns(LAST.dailyUnits.toFixed(1),money(LAST.dailyUnits*LAST.rate)):
+    ch.dataset.q==='bill'?T[LANG].billAns(LAST.dailyUnits.toFixed(1),money((LAST.monthlyCost||LAST.dailyUnits*30*LAST.rate)/30)):
     ch.dataset.q==='peak'?T[LANG].peakAns(hourLabel(LAST.peakHour)):
     T[LANG].saveTip(LAST.topAppliance,hourLabel(LAST.peakHour));
 });
@@ -242,15 +243,15 @@ function slabBill(country,type,monthlyUnits){
 function detectBillType(text){
   const t=text.toLowerCase();
   if(/tubewell|tube well|agricultur|zarai|scarp/.test(t))return 'tubewell';
-  if(/chakki|flour mill|atta|industrial|industry|mill/.test(t))return 'chakki';
-  if(/commercial|shop|dukan|general supply|a-2|b-1|b-2/.test(t))return 'shop';
+  if(/chakki|flour mill|atta chakki|industrial/.test(t))return 'chakki';
+  if(/commercial|general supply|a-2/.test(t))return 'shop';
   return 'home';
 }
 function parseBillText(text){
   const type=detectBillType(text);
   const nums=[...text.matchAll(/\b(\d{2,6})\b/g)].map(m=>+m[1]).filter(v=>v>=20&&v<=200000);
   const unitMatch=text.match(/(?:units?|kwh)[^0-9]{0,20}(\d{2,6})/i)||text.match(/(\d{2,6})\s*(?:units?|kwh)/i);
-  const amountMatch=text.match(/(?:payable|amount|total|bill)[^0-9]{0,25}([0-9,]{3,9})/i);
+  const amountMatch=text.match(/(?:payable|amount due|total payable|net payable)[^0-9]{0,25}([0-9,]{4,9})/i);
   return {type,units:unitMatch?+unitMatch[1]:null,amount:amountMatch?+amountMatch[1].replaceAll(',',''):null,nums};
 }
 document.querySelector('#bill-file')?.addEventListener('change',async e=>{
@@ -283,7 +284,7 @@ function peakHourForType(type){
   const shape=typicalShape(type);return shape.indexOf(Math.max(...shape));
 }
 async function notifyPeak(){
-  const saved=JSON.parse(localStorage.getItem('wattpeak-profile')||'null');
+  const saved=safeParse(localStorage.getItem('wattpeak-profile'));
   const type=document.querySelector('#bill-type')?.value||'home';
   const peak=peakHourForType(type);
   const now=new Date();
@@ -317,7 +318,7 @@ if(localStorage.getItem('wattpeak-reminder')==='1')notifyPeak();
 (function monthlyCheck(){
   const box=document.querySelector('#monthly-check');if(!box)return;
   const now=new Date(),monthKey=now.getFullYear()+'-'+(now.getMonth()+1);
-  const savedBill=JSON.parse(localStorage.getItem('wattpeak-bill')||'null');
+  const savedBill=safeParse(localStorage.getItem('wattpeak-bill'));
   const hasProfile=!!localStorage.getItem('wattpeak-profile');
   const lastAsked=localStorage.getItem('wattpeak-monthly-asked');
   if(hasProfile&&lastAsked!==monthKey)box.hidden=false;
@@ -353,8 +354,8 @@ document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showScreen(+b.
 /* Default dashboard screen: saved bill, type, peak, history — sab ek jagah */
 function renderDashboard(){
   const box=document.querySelector('#dashboard');if(!box)return;
-  const profile=JSON.parse(localStorage.getItem('wattpeak-profile')||'null');
-  const bill=JSON.parse(localStorage.getItem('wattpeak-bill')||'null');
+  const profile=safeParse(localStorage.getItem('wattpeak-profile'));
+  const bill=safeParse(localStorage.getItem('wattpeak-bill'));
   if(!profile&&!bill){box.hidden=true;return}
   box.hidden=false;
   const type=document.querySelector('#bill-type')?.value||bill?.type||'home';

@@ -141,7 +141,7 @@ label{font-size:14px;font-weight:500}
 .bill-box{border-radius:16px;padding:24px}
 .topbar{padding:16px 20px;max-width:1120px}
 .hero-copy{padding:64px 20px 80px;max-width:1120px}
-.welcome-card{border-radius:16px}
+.welcome{border-radius:16px}
 
 /* Audit round 2 */
 .kicker{display:none}
@@ -163,10 +163,19 @@ a{color:var(--orange)}
 :focus-visible{outline:2px solid var(--orange-dark);outline-offset:2px}
 table{font-variant-numeric:tabular-nums}
 tr.best td{color:var(--orange-dark)}
-body.dark .welcome-card{background:var(--navy2);color:#e8edf2}
+body.dark .welcome{background:var(--navy2);color:#e8edf2}
 body.dark .welcome-steps p{color:#a7b4c2}
 body.dark .chip,body.dark .secondary{background:#0d1d33;color:#e8edf2;border-color:#26374a}
 html{color-scheme:light}body.dark{color-scheme:dark}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 #settings-panel{transition:opacity .16s ease}
 @media(max-width:760px){.hero-copy{padding-top:220px}}
+
+body.dark .screen-label{color:#e8edf2}
+body.dark .screen-progress .dot{background:#0d1d33;color:#e8edf2}
+body.dark .screen-progress .dot.active{background:var(--orange-dark);color:#fff}
+a{color:var(--orange-dark)}
+.step{background:var(--orange-dark)}
+.screen-progress .dot.active{background:var(--orange-dark)}
+.welcome-skip,.welcome-start{font-family:Inter,system-ui,sans-serif;font-size:16px}
+h3{font-size:1.125rem;font-weight:600}
