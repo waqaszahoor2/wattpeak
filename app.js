@@ -97,7 +97,7 @@ function trainProfile(){
   const apps=readAppliances();
   const shape=typicalShape(document.querySelector('#bill-type')?.value||'home');
   const rate=Math.max(0,+document.querySelector('#rate').value||0);
-  let monthlyUnits=Math.max(0,+document.querySelector('#monthly-units').value||0);
+  let monthlyUnits=Math.min(1000000,Math.max(0,+document.querySelector('#monthly-units').value||0));if(!isFinite(monthlyUnits))monthlyUnits=0;
   const monthlyBill=Math.max(0,+document.querySelector('#monthly-bill').value||0);
   if(!monthlyUnits&&monthlyBill&&rate>0)monthlyUnits=monthlyBill/rate;
   const hist=billHistoryUnits();
@@ -144,7 +144,7 @@ function runPersonal(){
   localStorage.setItem('wattpeak-profile',JSON.stringify({country:document.querySelector('#country').value,rate,units:document.querySelector('#monthly-units').value,bill:document.querySelector('#monthly-bill').value,apps:readAppliances()}));
 }
 document.querySelector('#run').onclick=runPersonal;
-document.querySelector('#add-appliance').onclick=()=>applianceRow('Fridge',150,24,0);
+document.querySelector('#add-appliance').onclick=()=>{if(document.querySelectorAll('.appliance').length>=12)return;applianceRow('Fridge',150,24,0)};
 document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
   if(!LAST){runPersonal();if(!LAST)return}
   const money=v=>`${LAST.cur} ${v.toLocaleString(undefined,{maximumFractionDigits:0})}`;
@@ -160,11 +160,11 @@ document.querySelector('#country').onchange=e=>{
   document.querySelector('#currency-note').textContent=LANG==='ur'?`Currency: ${c.cur||'apni currency'} — per-unit rate apne bill ke mutabiq badal saktay hain.`:`Currency: ${c.cur||'your currency'} — change the per-unit rate to match your bill.`;
 };
 document.querySelector('#csv').onchange=async e=>{
-  const file=e.target.files[0];if(!file)return;
+  const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024){document.querySelector('#csv-status').textContent=LANG==='ur'?'File boht bari hai (5MB se kam rakhen).':'File too large (keep under 5MB).';return}
   const text=await file.text();csvRows=[];
   const lines=text.split(/\r?\n/);const header=(lines[0]||'').toLowerCase();
   const dailyUnitsCsv=header.includes('units');
-  lines.slice(1).forEach(line=>{
+  lines.slice(1,20001).forEach(line=>{
     const parts=line.split(',').map(s=>s.trim());if(parts.length<2)return;
     const val=parseFloat(parts[1]);if(!isFinite(val)||val<0)return;
     const d=new Date(parts[0]);
@@ -181,7 +181,7 @@ function setLang(lang){
   document.querySelector('#lang-ur')?.classList.toggle('active',lang==='ur');
   document.querySelector('#lang-en')?.classList.toggle('active',lang==='en');
   document.querySelectorAll('[data-ur]').forEach(el=>{el.textContent=el.dataset[lang]});
-  document.querySelector('#country').dispatchEvent(new Event('change'));
+  const c=COUNTRIES[document.querySelector('#country').value];document.querySelector('#currency-note').textContent=lang==='ur'?`Currency: ${c.cur||'apni currency'}`:`Currency: ${c.cur||'your currency'}`;renderDashboard?.();
 }
 document.querySelector('#lang-ur')?.addEventListener('click',()=>setLang('ur'));
 document.querySelector('#lang-en')?.addEventListener('click',()=>setLang('en'));
@@ -255,12 +255,11 @@ function parseBillText(text){
   return {type,units:unitMatch?+unitMatch[1]:null,amount:amountMatch?+amountMatch[1].replaceAll(',',''):null,nums};
 }
 document.querySelector('#bill-file')?.addEventListener('change',async e=>{
-  const file=e.target.files[0];if(!file)return;
-  const status=document.querySelector('#bill-status');
+  const file=e.target.files[0];if(!file)return;const status=document.querySelector('#bill-status');if(file.size>10*1024*1024){status.textContent=LANG==='ur'?'Photo boht bari hai (10MB se kam rakhen).':'Photo too large (keep under 10MB).';return}if(window.__ocrBusy)return;window.__ocrBusy=true;
   status.textContent=LANG==='ur'?'Bill parha ja raha hai, thora intezar karen...':'Reading your bill, please wait...';
   try{
     if(!window.Tesseract){
-      await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+      await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
     }
     const {data}=await Tesseract.recognize(file,'eng');
     const parsed=parseBillText(data.text||'');
@@ -272,9 +271,9 @@ document.querySelector('#bill-file')?.addEventListener('change',async e=>{
     status.textContent=(LANG==='ur'
       ?`Bill pehchan liya: ${names[parsed.type]}. ${parsed.units?parsed.units+' units mile. ':''}${parsed.amount?'Amount '+parsed.amount+' mila, per-unit rate khud update ho gaya. ':''}Pichlay mahinon ke units neeche wale khane mein check kar len, galat hon to theek kar den.`
       :`Detected: ${names[parsed.type]}. ${parsed.units?parsed.units+' units found. ':''}${parsed.amount?'Amount '+parsed.amount+' found, per-unit rate auto-updated. ':''}Check past months below and correct if needed.`);
-    try{localStorage.setItem('wattpeak-bill',JSON.stringify({type:parsed.type,units:parsed.units,amount:parsed.amount,at:new Date().toISOString()}))}catch(err){}
+    window.__ocrBusy=false;try{localStorage.setItem('wattpeak-bill',JSON.stringify({type:parsed.type,units:parsed.units,amount:parsed.amount,at:new Date().toISOString()}))}catch(err){}
   }catch(err){
-    status.textContent=LANG==='ur'?'Bill saaf parha nahi gaya. Photo roshni mein dobara len, ya pichlay mahinon ke units khud likh den — forecast phir bhi banega.':'Bill could not be read clearly. Retake in good light, or type past months units yourself — forecast will still work.';
+    window.__ocrBusy=false;status.textContent=LANG==='ur'?'Bill saaf parha nahi gaya. Photo roshni mein dobara len, ya pichlay mahinon ke units khud likh den — forecast phir bhi banega.':'Bill could not be read clearly. Retake in good light, or type past months units yourself — forecast will still work.';
   }
 });
 
@@ -323,7 +322,7 @@ if(localStorage.getItem('wattpeak-reminder')==='1')notifyPeak();
   const lastAsked=localStorage.getItem('wattpeak-monthly-asked');
   if(hasProfile&&lastAsked!==monthKey)box.hidden=false;
   document.querySelector('#new-month-save')?.addEventListener('click',()=>{
-    const units=Math.max(0,+document.querySelector('#new-month-units').value||0);
+    if(localStorage.getItem('wattpeak-monthly-asked')===monthKey)return;const units=Math.max(0,+document.querySelector('#new-month-units').value||0);
     const el=document.querySelector('#monthly-status');
     if(!units){el.textContent=LANG==='ur'?'Units likhen pehle.':'Enter units first.';return}
     const histEl=document.querySelector('#bill-history');
@@ -406,3 +405,5 @@ document.querySelector('#set-theme')?.addEventListener('change',e=>applyTheme(e.
   box.addEventListener('click',e=>{if(e.target===box)close(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close(false)});
 })();
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
