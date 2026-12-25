@@ -137,9 +137,9 @@ function runPersonal(){
   const c=document.querySelector('#personal-chart'),ctx=c.getContext('2d');
   const W=c.width,H=c.height,pad=44;ctx.clearRect(0,0,W,H);
   const max=Math.max(...next24.map(r=>r.kw))*1.15,bw=(W-2*pad)/24;
-  next24.forEach((r,i)=>{const h=(r.kw/max)*(H-2*pad);ctx.fillStyle=r.hour===peak.hour?'#f87171':'#38bdf8';ctx.fillRect(pad+i*bw+2,H-pad-h,bw-4,h);if(i%3===0){ctx.fillStyle='#9fb0c3';ctx.font='13px system-ui';ctx.fillText(hourLabel(r.hour),pad+i*bw,H-pad+20)}});
+  next24.forEach((r,i)=>{const h=(r.kw/max)*(H-2*pad);ctx.fillStyle=r.hour===peak.hour?'#c2410c':'#10223a';ctx.fillRect(pad+i*bw+2,H-pad-h,bw-4,h);if(i%3===0){ctx.fillStyle='#9fb0c3';ctx.font='13px system-ui';ctx.fillText(hourLabel(r.hour),pad+i*bw,H-pad+20)}});
   document.querySelector('#confidence').textContent=T[LANG].learned+' '+(trained.source==='csv'?T[LANG].confCsv(trained.n):T[LANG].confBill);
-  document.querySelector('#answer').textContent=T[LANG].billAns(dailyUnits.toFixed(1),money(dailyUnits*rate));
+  document.querySelector('#answer').textContent=T[LANG].billAns(dailyUnits.toFixed(1),money(monthlyCost/30));
   localStorage.setItem('wattpeak-profile',JSON.stringify({country:document.querySelector('#country').value,rate,units:document.querySelector('#monthly-units').value,bill:document.querySelector('#monthly-bill').value,apps:readAppliances()}));
 }
 document.querySelector('#run').onclick=runPersonal;
@@ -175,15 +175,15 @@ document.querySelector('#csv').onchange=async e=>{
     :(LANG==='ur'?'Kam az kam 24 readings chahiye. Bill/appliances se bhi forecast ban sakta hai.':'At least 24 readings needed. Bill/appliances can still make a forecast.');
 };
 function setLang(lang){
-  LANG=lang;try{localStorage.setItem('wattpeak-lang',lang)}catch(e){}
+  LANG=lang;document.documentElement.lang=lang==='ur'?'ur':'en';try{localStorage.setItem('wattpeak-lang',lang)}catch(e){}
   const sl=document.querySelector('#set-lang');if(sl)sl.value=lang;
-  document.querySelector('#lang-ur').classList.toggle('active',lang==='ur');
-  document.querySelector('#lang-en').classList.toggle('active',lang==='en');
+  document.querySelector('#lang-ur')?.classList.toggle('active',lang==='ur');
+  document.querySelector('#lang-en')?.classList.toggle('active',lang==='en');
   document.querySelectorAll('[data-ur]').forEach(el=>{el.textContent=el.dataset[lang]});
   document.querySelector('#country').dispatchEvent(new Event('change'));
 }
-document.querySelector('#lang-ur').onclick=()=>setLang(localStorage.getItem('wattpeak-lang')||'en');
-document.querySelector('#lang-en').onclick=()=>setLang('en');
+document.querySelector('#lang-ur')?.addEventListener('click',()=>setLang('ur'));
+document.querySelector('#lang-en')?.addEventListener('click',()=>setLang('en'));
 (function init(){
   let saved=null;try{saved=JSON.parse(localStorage.getItem('wattpeak-profile'))}catch(e){}
   if(saved){
@@ -271,7 +271,7 @@ document.querySelector('#bill-file')?.addEventListener('change',async e=>{
     status.textContent=(LANG==='ur'
       ?`Bill pehchan liya: ${names[parsed.type]}. ${parsed.units?parsed.units+' units mile. ':''}${parsed.amount?'Amount '+parsed.amount+' mila, per-unit rate khud update ho gaya. ':''}Pichlay mahinon ke units neeche wale khane mein check kar len, galat hon to theek kar den.`
       :`Detected: ${names[parsed.type]}. ${parsed.units?parsed.units+' units found. ':''}${parsed.amount?'Amount '+parsed.amount+' found, per-unit rate auto-updated. ':''}Check past months below and correct if needed.`);
-    try{localStorage.setItem('wattpeak-bill',{type:parsed.type,units:parsed.units,amount:parsed.amount,at:new Date().toISOString()})}catch(err){}
+    try{localStorage.setItem('wattpeak-bill',JSON.stringify({type:parsed.type,units:parsed.units,amount:parsed.amount,at:new Date().toISOString()}))}catch(err){}
   }catch(err){
     status.textContent=LANG==='ur'?'Bill saaf parha nahi gaya. Photo roshni mein dobara len, ya pichlay mahinon ke units khud likh den — forecast phir bhi banega.':'Bill could not be read clearly. Retake in good light, or type past months units yourself — forecast will still work.';
   }

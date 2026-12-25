@@ -154,3 +154,19 @@ th{font-weight:500;color:var(--soft);text-align:right}
 footer{font-size:14px;border-top:1px solid var(--line);padding-top:24px}
 a{color:var(--orange)}
 @media(max-width:760px){.appliance{grid-template-columns:1fr 1fr}section{padding:24px 20px}}
+
+/* Full audit fixes */
+:root{--orange-dark:#c2410c}
+.primary,.cta,.welcome-start{background:var(--orange-dark)!important}
+#menu-btn{width:44px;height:44px}
+.chip{min-height:44px}
+:focus-visible{outline:2px solid var(--orange-dark);outline-offset:2px}
+table{font-variant-numeric:tabular-nums}
+tr.best td{color:var(--orange-dark)}
+body.dark .welcome-card{background:var(--navy2);color:#e8edf2}
+body.dark .welcome-steps p{color:#a7b4c2}
+body.dark .chip,body.dark .secondary{background:#0d1d33;color:#e8edf2;border-color:#26374a}
+html{color-scheme:light}body.dark{color-scheme:dark}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#settings-panel{transition:opacity .16s ease}
+@media(max-width:760px){.hero-copy{padding-top:220px}}
