@@ -1,0 +1,13 @@
+{
+  "country": "United States",
+  "currency": "USD",
+  "billing": "state-utility-variable",
+  "free_units": null,
+  "average_rate_usd": 0.1723,
+  "fixed_charge_typical_usd": 15,
+  "features": [
+    "state-varies-note",
+    "history-trend"
+  ],
+  "source": "EIA 2025 average residential"
+}
