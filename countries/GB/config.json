@@ -1,0 +1,13 @@
+{
+  "country": "United Kingdom",
+  "currency": "GBP",
+  "billing": "flat-unit-rate-plus-daily-standing-charge",
+  "free_units": null,
+  "unit_rate_gbp": 0.2632,
+  "standing_charge_gbp_day": 0.5483,
+  "features": [
+    "economy7-note",
+    "history-trend"
+  ],
+  "source": "Ofgem price cap 1 Oct-31 Dec 2026"
+}
