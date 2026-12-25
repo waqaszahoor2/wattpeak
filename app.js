@@ -336,6 +336,45 @@ if(localStorage.getItem('wattpeak-reminder')==='1')notifyPeak();
   });
 })();
 
+
+/* Screens: 1 Bill, 2 Appliances, 3 Result — ek waqt mein ek screen */
+function showScreen(n){
+  document.querySelectorAll('[data-screen]').forEach(s=>s.hidden=+s.dataset.screen!==n);
+  document.querySelectorAll('[data-dot]').forEach(d=>d.classList.toggle('active',+d.dataset.dot<=n));
+  const labels=LANG==='ur'?{1:'Bill aur maloomat',2:'Appliances',3:'Result'}:{1:'Bill and details',2:'Appliances',3:'Result'};
+  document.querySelector('#screen-label').textContent=labels[n];
+  document.querySelector('#forecast').scrollIntoView({behavior:'smooth',block:'start'});
+  if(n===3)runPersonal();
+}
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showScreen(+b.dataset.goto));
+
+
+/* Default dashboard screen: saved bill, type, peak, history — sab ek jagah */
+function renderDashboard(){
+  const box=document.querySelector('#dashboard');if(!box)return;
+  const profile=JSON.parse(localStorage.getItem('wattpeak-profile')||'null');
+  const bill=JSON.parse(localStorage.getItem('wattpeak-bill')||'null');
+  if(!profile&&!bill){box.hidden=true;return}
+  box.hidden=false;
+  const type=document.querySelector('#bill-type')?.value||bill?.type||'home';
+  const names={home:'Ghar',shop:'Dukan',tubewell:'Tubewell',chakki:'Atta Chakki'};
+  const hist=bill?.history||billHistoryUnits();
+  const peak=peakHourForType(type);
+  const reminder=localStorage.getItem('wattpeak-reminder')==='1';
+  document.querySelector('#dash-cards').innerHTML=[
+    [names[type]||type,LANG==='ur'?'Bill type':'Bill type'],
+    [bill?.units?bill.units+' units':'—',LANG==='ur'?'Aakhri bill':'Last bill'],
+    [hist.length?Math.round(forecastNextMonth(hist))+' units':'—',LANG==='ur'?'Next month andaza':'Next month estimate'],
+    [hourLabel(peak),LANG==='ur'?'Roz peak time':'Daily peak time'],
+    [reminder?(LANG==='ur'?'On':'On'):(LANG==='ur'?'Off':'Off'),LANG==='ur'?'Peak reminder':'Peak reminder'],
+    [hist.length+' '+(LANG==='ur'?'mahinay':'months'),LANG==='ur'?'History save hai':'History saved']
+  ].map(([v,k])=>`<div class="card"><b>${v}</b>${k}</div>`).join('');
+  document.querySelector('#dash-note').textContent=LANG==='ur'
+    ?'Ye sab aapke apne phone/browser mein save hai. Bill ki photo kahin upload nahi hoti — photo sirf parhi jati hai, phir khatam. Sirf units, type aur history save rehti hai.'
+    :'All saved in your own phone/browser. Your bill photo is never uploaded — it is only read, then discarded. Only units, type and history are kept.';
+}
+renderDashboard();
+
 /* First-visit welcome popup: shows once, Skip or Get started both remember */
 (function(){
   const box=document.querySelector('#welcome');

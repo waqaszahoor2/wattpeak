@@ -50,7 +50,22 @@
       <div><span>United States</span><b>759.2 GW</b><small>29 Jul 2025 · EIA</small></div>
     </div>
   </section>
-  <section class="wizard" id="forecast">
+  <section class="wizard" id="dashboard" hidden>
+    <h2 data-ur="Mera dashboard" data-en="My dashboard">Mera dashboard</h2>
+    <div class="cards" id="dash-cards"></div>
+    <p class="small" id="dash-note"></p>
+    <div class="screen-nav">
+      <button class="primary" data-goto="1" data-ur="Naya bill / forecast" data-en="New bill / forecast">Naya bill / forecast</button>
+      <button class="secondary" data-goto="3" data-ur="Result dekhen" data-en="See result">Result dekhen</button>
+    </div>
+  </section>
+<div class="screen-progress" id="screen-progress">
+    <span class="dot active" data-dot="1">1</span><span class="bar"></span>
+    <span class="dot" data-dot="2">2</span><span class="bar"></span>
+    <span class="dot" data-dot="3">3</span>
+    <span class="screen-label" id="screen-label">Bill aur maloomat</span>
+  </div>
+<section class="wizard" id="forecast" data-screen="1">
     <h2><span class="step">1</span> <span data-ur="Apni maloomat den" data-en="Tell us about your home">Apni maloomat den</span></h2>
     <div class="grid">
       <label><span data-ur="Country" data-en="Country">Country</span>
@@ -87,9 +102,10 @@
       </div>
     </div>
 <p class="small" id="currency-note"></p>
+    <div class="screen-nav"><button class="primary" data-goto="2" data-ur="Agay barhen →" data-en="Continue →">Agay barhen →</button></div>
   </section>
 
-  <section class="wizard">
+  <section class="wizard" data-screen="2" hidden>
     <h2><span class="step">2</span> <span data-ur="Ghar ke baray appliances add karen" data-en="Add your big home appliances">Ghar ke baray appliances add karen</span></h2>
     <div id="appliances"></div>
     <button id="add-appliance" class="secondary" data-ur="+ Aur appliance add karen" data-en="+ Add another appliance">+ Aur appliance add karen</button>
@@ -99,10 +115,12 @@
       <input id="csv" type="file" accept=".csv,text/csv">
       <p class="small" id="csv-status"></p>
     </details>
+    <div class="screen-nav"><button class="secondary" data-goto="1" data-ur="← Wapis" data-en="← Back">← Wapis</button><button class="primary" data-goto="3" data-ur="Result dekhen →" data-en="See result →">Result dekhen →</button></div>
   </section>
 
-  <section class="wizard">
+  <section class="wizard" data-screen="3" hidden>
     <h2><span class="step">3</span> <span data-ur="Apna forecast dekhen" data-en="See your forecast">Apna forecast dekhen</span></h2>
+    <div class="screen-nav"><button class="secondary" data-goto="2" data-ur="← Wapis" data-en="← Back">← Wapis</button></div>
     <button id="run" class="primary" data-ur="Mera forecast banao" data-en="Make my forecast">Mera forecast banao</button>
     <div class="bill-box" id="monthly-check" hidden>
       <h3 data-ur="Naya mahina, naya bill" data-en="New month, new bill">Naya mahina, naya bill</h3>
