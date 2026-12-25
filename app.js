@@ -143,7 +143,14 @@ function runPersonal(){
   document.querySelector('#answer').textContent=T[LANG].billAns(dailyUnits.toFixed(1),money(monthlyCost/30));
   localStorage.setItem('wattpeak-profile',JSON.stringify({country:document.querySelector('#country').value,rate,units:document.querySelector('#monthly-units').value,bill:document.querySelector('#monthly-bill').value,apps:readAppliances()}));
 }
-document.querySelector('#run').onclick=()=>showScreen(4);
+document.querySelector('#run').onclick=()=>{
+  const wait=document.querySelector('#model-wait');
+  if(wait){wait.hidden=false;requestAnimationFrame(()=>wait.classList.add('open'))}
+  setTimeout(()=>{
+    if(wait){wait.classList.remove('open');setTimeout(()=>wait.hidden=true,450)}
+    showScreen(4);
+  },2200);
+};
 document.querySelector('#add-appliance').onclick=()=>{if(document.querySelectorAll('.appliance').length>=12)return;applianceRow('Fridge',150,24,0)};
 document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
   if(!LAST){runPersonal();if(!LAST)return}

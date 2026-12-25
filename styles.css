@@ -248,3 +248,19 @@ body.app-mode .hero{display:none!important}
 .hero-actions .cta.ghost{background:transparent!important;border:none!important;box-shadow:none;color:#fff;font-size:17px;font-weight:600;padding:0;width:auto;min-height:0;height:auto}
 .hero-actions .cta.ghost:hover{color:#f2c66d;transform:none}
 @media(max-width:640px){.hero-actions .cta:not(.ghost){width:auto}}
+
+/* Model waiting state */
+.model-wait{position:fixed;inset:0;z-index:95;background:rgba(8,18,32,.72);display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;transition:opacity .45s ease}
+.model-wait[hidden]{display:none}
+.model-wait.open{opacity:1}
+.model-wait-box{background:#fff;color:#14202e;border-radius:20px;max-width:420px;width:100%;padding:34px 28px;text-align:center;transform:translateY(12px);transition:transform .55s cubic-bezier(.25,.8,.35,1)}
+.model-wait.open .model-wait-box{transform:none}
+body.dark .model-wait-box{background:#0d1d33;color:#e8eef2}
+.wait-ring{width:58px;height:58px;margin:0 auto 20px;border-radius:50%;border:5px solid rgba(217,164,65,.25);border-top-color:#d9a441;animation:waitSpin 1.1s linear infinite}
+@keyframes waitSpin{to{transform:rotate(360deg)}}
+.wait-title{font-family:Outfit,Inter,sans-serif;font-style:italic;font-size:19px;font-weight:700;margin:0 0 8px}
+.wait-sub{margin:0 0 22px;opacity:.75;font-size:14.5px;line-height:1.5}
+.wait-bar{height:6px;border-radius:999px;background:rgba(217,164,65,.22);overflow:hidden}
+.wait-bar span{display:block;height:100%;width:40%;border-radius:999px;background:#d9a441;animation:waitBar 1.4s ease-in-out infinite}
+@keyframes waitBar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+@media(prefers-reduced-motion:reduce){.wait-ring,.wait-bar span{animation:none!important}}
