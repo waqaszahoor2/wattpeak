@@ -218,3 +218,17 @@ body.dark .popup{background:#0d1d33;color:#e8eef2}
 body:not(.app-mode) main,body:not(.app-mode) footer{display:none!important}
 body:not(.app-mode) .hero{min-height:100svh}
 body.app-mode .hero{display:none!important}
+
+/* Hero buttons — stylish, slow/soft motion */
+.hero-actions{gap:14px;margin-top:28px}
+.hero-actions .cta{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 34px;border-radius:14px;font-size:17px;font-weight:600;letter-spacing:.1px;transition:transform .45s cubic-bezier(.25,.8,.35,1),background-color .45s ease,border-color .45s ease,box-shadow .45s ease}
+.hero-actions .cta:not(.ghost){background:#d97706!important;color:#fff;box-shadow:0 10px 24px rgba(217,119,6,.35)}
+.hero-actions .cta:not(.ghost)::after{content:"→";font-size:19px;transition:transform .45s cubic-bezier(.25,.8,.35,1)}
+.hero-actions .cta:not(.ghost):hover{background:#b45309!important;transform:translateY(-2px);box-shadow:0 14px 30px rgba(217,119,6,.4)}
+.hero-actions .cta:not(.ghost):hover::after{transform:translateX(4px)}
+.hero-actions .cta.ghost{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.75);color:#fff}
+.hero-actions .cta.ghost:hover{background:rgba(255,255,255,.18);border-color:#fff;transform:translateY(-2px)}
+.hero-actions .cta:active{transform:translateY(0) scale(.98)}
+.hero-actions .cta:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+@media(max-width:640px){.hero-actions{flex-direction:column}.hero-actions .cta{width:100%}}
+@media(prefers-reduced-motion:reduce){.hero-actions .cta,.hero-actions .cta::after{transition:none!important}}
