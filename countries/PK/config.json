@@ -1,0 +1,74 @@
+{
+  "country": "Pakistan",
+  "currency": "Rs",
+  "billing": "slab-all-units-unprotected",
+  "free_units": null,
+  "protected": {
+    "rule": "last 6 months each <=200 units",
+    "slabs": [
+      [
+        100,
+        10.54
+      ],
+      [
+        200,
+        13.01
+      ]
+    ]
+  },
+  "unprotected_slabs": [
+    [
+      100,
+      22.44
+    ],
+    [
+      200,
+      28.91
+    ],
+    [
+      300,
+      33.1
+    ],
+    [
+      400,
+      36.46
+    ],
+    [
+      500,
+      38.95
+    ],
+    [
+      600,
+      40.22
+    ],
+    [
+      700,
+      41.85
+    ],
+    [
+      null,
+      47.2
+    ]
+  ],
+  "types": {
+    "home": "protected/unprotected slabs",
+    "shop": {
+      "rate": 37.44,
+      "fixed": 1000
+    },
+    "tubewell": {
+      "rate": 28.9,
+      "minimum": 2000
+    },
+    "chakki": {
+      "rate": 26.23
+    }
+  },
+  "extras": "fixed charge, FCA monthly, QTA, surcharge, 18% GST",
+  "features": [
+    "bill-type",
+    "protected-cliff-warning",
+    "history-trend"
+  ],
+  "source": "NEPRA S.R.O. 279(I)/2026"
+}
