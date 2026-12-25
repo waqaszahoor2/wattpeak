@@ -1,4 +1,4 @@
-# Verified references — WattPeak P53
+# Verified references — WattPeak
 
 Only references verified from publisher/DOI pages are listed. Findings are
 summarised only as far as abstracts state; full-text reading is logged in

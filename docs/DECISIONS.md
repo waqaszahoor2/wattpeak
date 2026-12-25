@@ -1,7 +1,7 @@
-# Decisions, risks and honest limitations — WattPeak P53
+# Decisions, risks and honest limitations — WattPeak
 
-- Short title: **WattPeak P53**. Full academic title: Household
-  Electricity Load Forecasting and Peak Detection (P53).
+- Short title: **WattPeak**. Full academic title: Household
+  Electricity Load Forecasting and Peak Detection ().
 - Primary target is hourly mean Global_active_power (kW); horizons are
   next 1 hour and next 24 hours. Minute-level forecasting is not the main
   claim because single-household minute load is dominated by appliance
