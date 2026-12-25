@@ -16,6 +16,7 @@
       <button id="lang-ur" class="active">Roman Urdu</button>
       <button id="lang-en">English</button>
     </div>
+  <button id="menu-btn" aria-label="Settings">☰</button>
   </nav>
   <div class="hero-copy">
     <p class="kicker" data-ur="Ghar ki bijli forecast" data-en="Home electricity forecast">Ghar ki bijli forecast</p>
@@ -29,6 +30,15 @@
   </div>
   <div class="hero-photo" role="img" aria-label="Workers maintaining an electricity grid substation"></div>
 </header>
+<div id="settings-panel" hidden>
+    <h3>Settings</h3>
+    <label>Language
+      <select id="set-lang"><option value="en">English</option><option value="ur">Roman Urdu</option></select></label>
+    <label>Theme
+      <select id="set-theme"><option value="system">System default</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <button id="settings-close" class="secondary">Close</button>
+  </div>
+
 
 <main>
 <section class="features">

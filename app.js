@@ -175,13 +175,14 @@ document.querySelector('#csv').onchange=async e=>{
     :(LANG==='ur'?'Kam az kam 24 readings chahiye. Bill/appliances se bhi forecast ban sakta hai.':'At least 24 readings needed. Bill/appliances can still make a forecast.');
 };
 function setLang(lang){
-  LANG=lang;
+  LANG=lang;try{localStorage.setItem('wattpeak-lang',lang)}catch(e){}
+  const sl=document.querySelector('#set-lang');if(sl)sl.value=lang;
   document.querySelector('#lang-ur').classList.toggle('active',lang==='ur');
   document.querySelector('#lang-en').classList.toggle('active',lang==='en');
   document.querySelectorAll('[data-ur]').forEach(el=>{el.textContent=el.dataset[lang]});
   document.querySelector('#country').dispatchEvent(new Event('change'));
 }
-document.querySelector('#lang-ur').onclick=()=>setLang('ur');
+document.querySelector('#lang-ur').onclick=()=>setLang(localStorage.getItem('wattpeak-lang')||'en');
 document.querySelector('#lang-en').onclick=()=>setLang('en');
 (function init(){
   let saved=null;try{saved=JSON.parse(localStorage.getItem('wattpeak-profile'))}catch(e){}
@@ -195,7 +196,7 @@ document.querySelector('#lang-en').onclick=()=>setLang('en');
     document.querySelector('#monthly-units').value=300;
     applianceRow('AC',1500,6,20);applianceRow('Fridge',150,24,0);applianceRow('Washing machine',500,1,10);
   }
-  setLang('ur');
+  setLang(localStorage.getItem('wattpeak-lang')||'en');
 })();
 
 
@@ -371,6 +372,21 @@ function renderDashboard(){
   ].map(([v,k])=>`<div class="card"><b>${v}</b>${k}</div>`).join('');
   }
 renderDashboard();
+
+
+/* Settings: language + theme dark/light/system */
+function applyTheme(t){
+  const dark=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  document.body.classList.toggle('dark',dark);
+  try{localStorage.setItem('wattpeak-theme',t)}catch(e){}
+  const st=document.querySelector('#set-theme');if(st)st.value=t;
+}
+applyTheme(localStorage.getItem('wattpeak-theme')||'system');
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if((localStorage.getItem('wattpeak-theme')||'system')==='system')applyTheme('system')});
+document.querySelector('#menu-btn')?.addEventListener('click',()=>{const p=document.querySelector('#settings-panel');p.hidden=!p.hidden});
+document.querySelector('#settings-close')?.addEventListener('click',()=>document.querySelector('#settings-panel').hidden=true);
+document.querySelector('#set-lang')?.addEventListener('change',e=>setLang(e.target.value));
+document.querySelector('#set-theme')?.addEventListener('change',e=>applyTheme(e.target.value));
 
 /* First-visit welcome popup: shows once, Skip or Get started both remember */
 (function(){

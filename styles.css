@@ -111,3 +111,13 @@ summary{cursor:pointer;padding:10px 0}
 .screen-label{margin-left:10px;font-weight:600;color:var(--navy)}
 .screen-nav{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
 .screen-nav .primary{flex:1;min-width:200px}
+
+#menu-btn{cursor:pointer;background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:10px;width:44px;height:44px;font-size:20px}
+#settings-panel{position:fixed;top:76px;right:18px;z-index:50;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px;width:min(300px,90vw);box-shadow:0 16px 40px rgba(0,0,0,.18)}
+#settings-panel h3{margin:0 0 12px}
+#settings-panel label{display:block;margin-bottom:12px;font-weight:600}
+#settings-panel select{width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink)}
+body.dark{--ink:#e8edf2;--soft:#a7b4c2;--line:#26374a;--bg:#0a1628;--white:#10223a}
+body.dark .card,body.dark .bill-box{background:#10223a}
+body.dark input,body.dark select{background:#0d1d33;color:#e8edf2;border-color:#26374a}
+body.dark canvas{background:#0d1d33}
