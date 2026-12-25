@@ -142,3 +142,15 @@ label{font-size:14px;font-weight:500}
 .topbar{padding:16px 20px;max-width:1120px}
 .hero-copy{padding:64px 20px 80px;max-width:1120px}
 .welcome-card{border-radius:16px}
+
+/* Audit round 2 */
+.kicker{display:none}
+input[type=file]{border:1.5px dashed var(--line);background:var(--bg);padding:16px}
+.appliance button{background:transparent;color:#b42318;border:1px solid var(--line);height:52px;border-radius:12px}
+.answer{background:var(--bg);border-color:var(--line);font-size:17px}
+.step{width:32px;height:32px;font-size:16px;background:var(--orange)}
+table{font-size:15px}
+th{font-weight:500;color:var(--soft);text-align:right}
+footer{font-size:14px;border-top:1px solid var(--line);padding-top:24px}
+a{color:var(--orange)}
+@media(max-width:760px){.appliance{grid-template-columns:1fr 1fr}section{padding:24px 20px}}
