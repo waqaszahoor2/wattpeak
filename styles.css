@@ -234,3 +234,17 @@ body.app-mode .hero{display:none!important}
 @media(prefers-reduced-motion:reduce){.hero-actions .cta,.hero-actions .cta::after{transition:none!important}}
 .home-btn{border:1px solid var(--line,#cbd5e1);background:transparent;color:inherit;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;margin-right:6px}
 #how-popup{z-index:90}
+
+/* Approved hero style: Style C, soft amber stylish box, italic Playfair/Outfit, no arrow, How it works text only */
+.hero h1{font-family:'Playfair Display',serif!important;font-style:italic;font-weight:700}
+.hero .subtitle,.hero .note{font-family:Outfit,Inter,sans-serif;font-style:italic}
+.hero-actions{flex-direction:column;align-items:flex-start;gap:22px}
+.hero-actions .cta{font-family:Outfit,Inter,sans-serif;font-style:italic;transition:all .5s cubic-bezier(.25,.8,.35,1)}
+.hero-actions .cta:not(.ghost){position:relative;background:linear-gradient(180deg,#e3b45c,#c9973a)!important;color:#fff!important;font-size:18px;font-weight:700;letter-spacing:.03em;padding:18px 34px;border-radius:18px;border:1px solid rgba(255,236,190,.85);box-shadow:0 16px 34px rgba(201,151,58,.32),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(120,80,10,.28);text-shadow:0 1px 3px rgba(90,60,0,.45);width:auto;min-height:0;height:auto}
+.hero-actions .cta:not(.ghost)::after{content:none!important}
+.hero-actions .cta:not(.ghost)::before{content:"";position:absolute;inset:5px;border-radius:13px;border:1px solid rgba(255,255,255,.35);pointer-events:none}
+.hero-actions .cta:not(.ghost):hover{transform:translateY(-3px);background:linear-gradient(180deg,#eabd68,#d19f42)!important}
+.hero-actions .cta:not(.ghost):active{transform:scale(.98)}
+.hero-actions .cta.ghost{background:transparent!important;border:none!important;box-shadow:none;color:#fff;font-size:17px;font-weight:600;padding:0;width:auto;min-height:0;height:auto}
+.hero-actions .cta.ghost:hover{color:#f2c66d;transform:none}
+@media(max-width:640px){.hero-actions .cta:not(.ghost){width:auto}}
