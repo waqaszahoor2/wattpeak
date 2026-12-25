@@ -338,8 +338,14 @@ if(localStorage.getItem('wattpeak-reminder')==='1')notifyPeak();
 
 
 /* Screens: 1 Bill, 2 Appliances, 3 Result — ek waqt mein ek screen */
+let CURRENT_SCREEN=1;
 function showScreen(n){
-  document.querySelectorAll('[data-screen]').forEach(s=>s.hidden=+s.dataset.screen!==n);
+  const back=n<CURRENT_SCREEN;CURRENT_SCREEN=n;
+  document.querySelectorAll('[data-screen]').forEach(s=>{
+    const show=+s.dataset.screen===n;
+    s.hidden=!show;
+    if(show){s.classList.remove('screen-enter','screen-enter-back');void s.offsetWidth;s.classList.add(back?'screen-enter-back':'screen-enter')}
+  });
   document.querySelectorAll('[data-dot]').forEach(d=>d.classList.toggle('active',+d.dataset.dot<=n));
   const labels=LANG==='ur'?{1:'Bill aur maloomat',2:'Appliances',3:'Result'}:{1:'Bill and details',2:'Appliances',3:'Result'};
   document.querySelector('#screen-label').textContent=labels[n];
