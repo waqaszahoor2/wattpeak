@@ -62,7 +62,29 @@ function applianceRow(name='AC',watt=1500,hours=6,start=20){
   document.querySelector('#appliances').appendChild(div);
 }
 function readAppliances(){return [...document.querySelectorAll('.appliance')].map(d=>({name:d.querySelector('.a-name').value,watt:Math.max(0,+d.querySelector('.a-watt').value||0),hours:Math.min(24,Math.max(0,+d.querySelector('.a-hours').value||0)),start:((Math.floor(+d.querySelector('.a-start').value||0)%24)+24)%24})).filter(a=>a.watt>0&&a.hours>0)}
-function typicalShape(){return [0.45,0.4,0.38,0.36,0.38,0.5,0.7,0.85,0.8,0.7,0.65,0.7,0.8,0.75,0.7,0.7,0.8,0.95,1.25,1.6,1.9,1.8,1.35,0.8]}
+function typicalShape(type){
+  const shapes={
+    home:[0.45,0.4,0.38,0.36,0.38,0.5,0.7,0.85,0.8,0.7,0.65,0.7,0.8,0.75,0.7,0.7,0.8,0.95,1.25,1.6,1.9,1.8,1.35,0.8],
+    shop:[0.15,0.12,0.1,0.1,0.12,0.2,0.35,0.6,1.0,1.3,1.45,1.5,1.45,1.4,1.45,1.5,1.55,1.6,1.7,1.75,1.6,1.2,0.6,0.3],
+    tubewell:[0.3,0.3,0.3,0.35,0.6,1.2,1.6,1.7,1.7,1.6,1.5,1.4,1.3,1.4,1.5,1.6,1.6,1.4,1.0,0.7,0.5,0.4,0.35,0.3],
+    chakki:[0.1,0.08,0.08,0.1,0.2,0.5,1.0,1.5,1.7,1.8,1.8,1.7,1.2,1.6,1.8,1.8,1.7,1.5,1.2,0.8,0.5,0.3,0.18,0.12]
+  };
+  return shapes[type]||shapes.home;
+}
+function billHistoryUnits(){
+  const raw=(document.querySelector('#bill-history')?.value||'').split(/[^0-9.]+/).map(Number).filter(v=>v>0&&v<1000000);
+  return raw.slice(-12);
+}
+function forecastNextMonth(hist){
+  if(!hist.length)return 0;
+  if(hist.length===1)return hist[0];
+  const w=hist.map((_,i)=>i+1),ws=w.reduce((a,b)=>a+b,0);
+  const wavg=hist.reduce((s,v,i)=>s+v*w[i],0)/ws;
+  const last3=hist.slice(-3),prev3=hist.slice(-6,-3);
+  let trend=0;
+  if(prev3.length===3)trend=(last3.reduce((a,b)=>a+b,0)/3-prev3.reduce((a,b)=>a+b,0)/3)/3;
+  return Math.max(0,wavg+trend);
+}
 function trainProfile(){
   if(csvRows.length>=24){
     const byHour=Array.from({length:24},()=>[]);
@@ -72,11 +94,13 @@ function trainProfile(){
     return {profile:profile.map(v=>v===null?avg:v),source:'csv',n:csvRows.length};
   }
   const apps=readAppliances();
-  const shape=typicalShape();
+  const shape=typicalShape(document.querySelector('#bill-type')?.value||'home');
   const rate=Math.max(0,+document.querySelector('#rate').value||0);
   let monthlyUnits=Math.max(0,+document.querySelector('#monthly-units').value||0);
   const monthlyBill=Math.max(0,+document.querySelector('#monthly-bill').value||0);
   if(!monthlyUnits&&monthlyBill&&rate>0)monthlyUnits=monthlyBill/rate;
+  const hist=billHistoryUnits();
+  if(hist.length>=2)monthlyUnits=forecastNextMonth(hist);
   const applianceDailyKwh=apps.reduce((s,a)=>s+a.watt*a.hours/1000,0);
   const dailyTarget=monthlyUnits?monthlyUnits/30:applianceDailyKwh;
   if(!dailyTarget)return null;
@@ -139,7 +163,7 @@ document.querySelector('#csv').onchange=async e=>{
     const parts=line.split(',').map(s=>s.trim());if(parts.length<2)return;
     const val=parseFloat(parts[1]);if(!isFinite(val)||val<0)return;
     const d=new Date(parts[0]);
-    if(dailyUnitsCsv){const shape=typicalShape();const s=shape.reduce((a,b)=>a+b,0);shape.forEach((v,h)=>csvRows.push({hour:h,kw:val*v/s}));}
+    if(dailyUnitsCsv){const shape=typicalShape(document.querySelector('#bill-type')?.value||'home');const s=shape.reduce((a,b)=>a+b,0);shape.forEach((v,h)=>csvRows.push({hour:h,kw:val*v/s}));}
     else csvRows.push({hour:isNaN(d)?null:d.getHours(),kw:val});
   });
   document.querySelector('#csv-status').textContent=csvRows.length>=24
@@ -169,6 +193,46 @@ document.querySelector('#lang-en').onclick=()=>setLang('en');
   }
   setLang('ur');
 })();
+
+
+/* Bill upload: OCR reads past months + detects home/shop/tubewell/chakki */
+function detectBillType(text){
+  const t=text.toLowerCase();
+  if(/tubewell|tube well|agricultur|zarai|scarp/.test(t))return 'tubewell';
+  if(/chakki|flour mill|atta|industrial|industry|mill/.test(t))return 'chakki';
+  if(/commercial|shop|dukan|general supply|a-2|b-1|b-2/.test(t))return 'shop';
+  return 'home';
+}
+function parseBillText(text){
+  const type=detectBillType(text);
+  const nums=[...text.matchAll(/\b(\d{2,6})\b/g)].map(m=>+m[1]).filter(v=>v>=20&&v<=200000);
+  const unitMatch=text.match(/(?:units?|kwh)[^0-9]{0,20}(\d{2,6})/i)||text.match(/(\d{2,6})\s*(?:units?|kwh)/i);
+  const amountMatch=text.match(/(?:payable|amount|total|bill)[^0-9]{0,25}([0-9,]{3,9})/i);
+  return {type,units:unitMatch?+unitMatch[1]:null,amount:amountMatch?+amountMatch[1].replaceAll(',',''):null,nums};
+}
+document.querySelector('#bill-file')?.addEventListener('change',async e=>{
+  const file=e.target.files[0];if(!file)return;
+  const status=document.querySelector('#bill-status');
+  status.textContent=LANG==='ur'?'Bill parha ja raha hai, thora intezar karen...':'Reading your bill, please wait...';
+  try{
+    if(!window.Tesseract){
+      await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+    }
+    const {data}=await Tesseract.recognize(file,'eng');
+    const parsed=parseBillText(data.text||'');
+    document.querySelector('#bill-type').value=parsed.type;
+    if(parsed.units)document.querySelector('#monthly-units').value=parsed.units;
+    if(parsed.amount)document.querySelector('#monthly-bill').value=parsed.amount;
+    if(parsed.units&&parsed.amount&&parsed.units>0)document.querySelector('#rate').value=(parsed.amount/parsed.units).toFixed(2);
+    const names={home:'Ghar (Domestic)',shop:'Dukan (Commercial)',tubewell:'Tubewell',chakki:'Atta Chakki / Mill'};
+    status.textContent=(LANG==='ur'
+      ?`Bill pehchan liya: ${names[parsed.type]}. ${parsed.units?parsed.units+' units mile. ':''}${parsed.amount?'Amount '+parsed.amount+' mila, per-unit rate khud update ho gaya. ':''}Pichlay mahinon ke units neeche wale khane mein check kar len, galat hon to theek kar den.`
+      :`Detected: ${names[parsed.type]}. ${parsed.units?parsed.units+' units found. ':''}${parsed.amount?'Amount '+parsed.amount+' found, per-unit rate auto-updated. ':''}Check past months below and correct if needed.`);
+    try{localStorage.setItem('wattpeak-bill',{type:parsed.type,units:parsed.units,amount:parsed.amount,at:new Date().toISOString()})}catch(err){}
+  }catch(err){
+    status.textContent=LANG==='ur'?'Bill saaf parha nahi gaya. Photo roshni mein dobara len, ya pichlay mahinon ke units khud likh den — forecast phir bhi banega.':'Bill could not be read clearly. Retake in good light, or type past months units yourself — forecast will still work.';
+  }
+});
 
 /* First-visit welcome popup: shows once, Skip or Get started both remember */
 (function(){

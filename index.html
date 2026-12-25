@@ -67,7 +67,24 @@
       <label><span data-ur="Ya mahinay ka bill amount" data-en="Or monthly bill amount">Ya mahinay ka bill amount</span>
         <input id="monthly-bill" type="number" min="0" step="1" placeholder="e.g. 12000"></label>
     </div>
-    <p class="small" id="currency-note"></p>
+    <div class="bill-box">
+      <h3 data-ur="Purana bill upload karen — baaki kaam system karega" data-en="Upload your old bill — the system does the rest">Purana bill upload karen — baaki kaam system karega</h3>
+      <p class="small" data-ur="Bill ki photo upload karen. System pichlay mahinon ki reading parhega, pehchanega ke bill ghar ka hai, dukan ka, tubewell ka ya atta chakki ka, aur usi hisab se forecast banayega." data-en="Upload a photo of your bill. The system reads past months, detects home, shop, tubewell or flour mill, and forecasts accordingly.">Bill ki photo upload karen. System pichlay mahinon ki reading parhega, pehchanega ke bill ghar ka hai, dukan ka, tubewell ka ya atta chakki ka, aur usi hisab se forecast banayega.</p>
+      <input id="bill-file" type="file" accept="image/*,.pdf">
+      <p class="small" id="bill-status"></p>
+      <div class="grid">
+        <label><span data-ur="Bill kis ka hai? (system khud pehchanega, galat ho to badal den)" data-en="Bill type (auto-detected, change if wrong)">Bill kis ka hai? (system khud pehchanega, galat ho to badal den)</span>
+          <select id="bill-type">
+            <option value="home">Ghar (Domestic)</option>
+            <option value="shop">Dukan (Commercial)</option>
+            <option value="tubewell">Tubewell (Agricultural)</option>
+            <option value="chakki">Atta Chakki / Mill (Industrial)</option>
+          </select></label>
+        <label><span data-ur="Pichlay mahinon ke units (comma se alag, purana pehle)" data-en="Past months units (comma separated, oldest first)">Pichlay mahinon ke units (comma se alag, purana pehle)</span>
+          <input id="bill-history" type="text" placeholder="e.g. 210, 260, 340, 420, 380, 300"></label>
+      </div>
+    </div>
+<p class="small" id="currency-note"></p>
   </section>
 
   <section class="wizard">

@@ -99,3 +99,7 @@ summary{cursor:pointer;padding:10px 0}
 .welcome-skip{flex:1;cursor:pointer;background:#eef1f4;border:1px solid #dde3e8;color:var(--navy);border-radius:999px;padding:15px 10px;font:500 15.5px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 .welcome-start{flex:2;cursor:pointer;background:var(--orange);border:1px solid var(--orange);color:#fff;border-radius:999px;padding:15px 10px;font:600 15.5px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;box-shadow:0 6px 16px rgba(249,115,22,.28)}
 @media(max-width:560px){.welcome-top{padding:20px 22px 26px}.welcome-steps{padding:22px 22px 4px}.welcome-foot{padding:4px 22px 22px}}
+
+.bill-box{border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:18px;background:#fbfcfd}
+.bill-box h3{margin:0 0 6px;font-size:1.1rem}
+.bill-box input[type=file]{margin:8px 0}
