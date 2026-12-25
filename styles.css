@@ -213,3 +213,8 @@ body.app-mode #screen-progress{display:flex}
 body.dark .popup{background:#0d1d33;color:#e8eef2}
 .popup-close{position:absolute;top:14px;right:14px;border:0;background:transparent;font-size:20px;cursor:pointer;color:inherit;padding:8px}
 @media(prefers-reduced-motion:reduce){.popup,.popup-backdrop{transition:none!important}}
+
+/* Home = sirf hero page. Baaki sab click par nayi screen mein. */
+body:not(.app-mode) main,body:not(.app-mode) footer{display:none!important}
+body:not(.app-mode) .hero{min-height:100svh}
+body.app-mode .hero{display:none!important}
