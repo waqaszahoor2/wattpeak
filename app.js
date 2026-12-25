@@ -445,3 +445,15 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
     window.scrollTo({top:0,behavior:'instant'});
   });
 })();
+
+
+/* Back button har screen ke upar */
+(function(){
+  document.querySelectorAll('[data-screen]').forEach(screen=>{
+    const back=[...screen.querySelectorAll('button[data-goto]')].find(b=>+b.dataset.goto<+screen.dataset.screen);
+    if(!back)return;
+    const top=document.createElement('div');top.className='top-nav';
+    screen.prepend(top);top.appendChild(back);
+    back.classList.add('back-top');
+  });
+})();
