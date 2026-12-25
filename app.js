@@ -276,6 +276,66 @@ document.querySelector('#bill-file')?.addEventListener('change',async e=>{
   }
 });
 
+
+/* Peak reminder: saved bill/profile se roz peak time check, peak se 1 ghanta pehle reminder */
+function peakHourForType(type){
+  const shape=typicalShape(type);return shape.indexOf(Math.max(...shape));
+}
+async function notifyPeak(){
+  const saved=JSON.parse(localStorage.getItem('wattpeak-profile')||'null');
+  const type=document.querySelector('#bill-type')?.value||'home';
+  const peak=peakHourForType(type);
+  const now=new Date();
+  const today=now.toISOString().slice(0,10);
+  if(localStorage.getItem('wattpeak-reminded')===today)return;
+  if(now.getHours()!==((peak+23)%24))return;
+  localStorage.setItem('wattpeak-reminded',today);
+  const title='WattPeak peak time';
+  const body=LANG==='ur'?`Aglay ghantay peak time hai (${hourLabel(peak)}). Baray appliances thora ruk kar chalayen, bill bachega.`:`Peak time is next hour (${hourLabel(peak)}). Delay big appliances to save on your bill.`;
+  if('Notification' in window&&Notification.permission==='granted'){
+    try{const reg=await navigator.serviceWorker?.getRegistration();if(reg)reg.showNotification(title,{body,icon:'logo.png'});else new Notification(title,{body,icon:'logo.png'});}catch(e){new Notification(title,{body})}
+  }
+  const el=document.querySelector('#reminder-status');if(el)el.textContent=body;
+}
+document.querySelector('#reminder-btn')?.addEventListener('click',async()=>{
+  const el=document.querySelector('#reminder-status');
+  const type=document.querySelector('#bill-type')?.value||'home';
+  const peak=peakHourForType(type);
+  localStorage.setItem('wattpeak-reminder','1');
+  if('Notification' in window&&Notification.permission!=='granted')await Notification.requestPermission();
+  el.textContent=LANG==='ur'
+    ?`Reminder on hai. Roz peak time (${hourLabel(peak)}) se 1 ghanta pehle yaad dilayenge. Bill/result save ho gaya hai, peak time roz dobara check hoga.`
+    :`Reminder on. We will remind you 1 hour before daily peak (${hourLabel(peak)}). Your bill/result is saved and peak time is rechecked daily.`;
+  notifyPeak();
+});
+setInterval(notifyPeak,60000);
+if(localStorage.getItem('wattpeak-reminder')==='1')notifyPeak();
+
+
+/* Monthly bill check: naya mahina ho to naya bill/units poochho, history update karo */
+(function monthlyCheck(){
+  const box=document.querySelector('#monthly-check');if(!box)return;
+  const now=new Date(),monthKey=now.getFullYear()+'-'+(now.getMonth()+1);
+  const savedBill=JSON.parse(localStorage.getItem('wattpeak-bill')||'null');
+  const hasProfile=!!localStorage.getItem('wattpeak-profile');
+  const lastAsked=localStorage.getItem('wattpeak-monthly-asked');
+  if(hasProfile&&lastAsked!==monthKey)box.hidden=false;
+  document.querySelector('#new-month-save')?.addEventListener('click',()=>{
+    const units=Math.max(0,+document.querySelector('#new-month-units').value||0);
+    const el=document.querySelector('#monthly-status');
+    if(!units){el.textContent=LANG==='ur'?'Units likhen pehle.':'Enter units first.';return}
+    const histEl=document.querySelector('#bill-history');
+    const hist=billHistoryUnits();hist.push(units);
+    histEl.value=hist.slice(-12).join(', ');
+    document.querySelector('#monthly-units').value=units;
+    localStorage.setItem('wattpeak-monthly-asked',monthKey);
+    localStorage.setItem('wattpeak-bill',JSON.stringify({units,at:now.toISOString(),history:hist.slice(-12)}));
+    el.textContent=LANG==='ur'
+      ?`Save ho gaya. Ab ${hist.length} mahinon ki history hai — next month ka andaza takreeban ${Math.round(forecastNextMonth(hist))} units. Forecast dobara chalayen.`
+      :`Saved. History now ${hist.length} months — next month estimate about ${Math.round(forecastNextMonth(hist))} units. Run forecast again.`;
+  });
+})();
+
 /* First-visit welcome popup: shows once, Skip or Get started both remember */
 (function(){
   const box=document.querySelector('#welcome');

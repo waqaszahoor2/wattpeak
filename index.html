@@ -104,6 +104,15 @@
   <section class="wizard">
     <h2><span class="step">3</span> <span data-ur="Apna forecast dekhen" data-en="See your forecast">Apna forecast dekhen</span></h2>
     <button id="run" class="primary" data-ur="Mera forecast banao" data-en="Make my forecast">Mera forecast banao</button>
+    <div class="bill-box" id="monthly-check" hidden>
+      <h3 data-ur="Naya mahina, naya bill" data-en="New month, new bill">Naya mahina, naya bill</h3>
+      <p class="small" data-ur="Is mahinay ke units likh den ya naya bill upload karen. System history mein add karke next month ki prediction aur sahi kar dega." data-en="Enter this month's units or upload the new bill. It joins your history and improves next month's prediction.">Is mahinay ke units likh den ya naya bill upload karen. System history mein add karke next month ki prediction aur sahi kar dega.</p>
+      <input id="new-month-units" type="number" min="0" placeholder="e.g. 340">
+      <button id="new-month-save" class="secondary" data-ur="Save karen" data-en="Save">Save karen</button>
+      <p class="small" id="monthly-status"></p>
+    </div>
+    <button id="reminder-btn" class="secondary" data-ur="Peak time reminder on karen" data-en="Turn on peak time reminder">Peak time reminder on karen</button>
+    <p class="small" id="reminder-status"></p>
     <p class="small" id="slab-info"></p>
     <div id="personal-result" hidden>
       <div class="cards" id="personal-cards"></div>
