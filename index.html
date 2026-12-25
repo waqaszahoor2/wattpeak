@@ -74,29 +74,29 @@
           <option value="GB">United Kingdom</option><option value="US">United States</option>
           <option value="OTHER">Other country</option>
         </select></label>
-      <label><span data-ur="Per unit rate (1 unit = 1 kWh)" data-en="Rate per unit (1 unit = 1 kWh)">Per unit rate (1 unit = 1 kWh)</span>
+      <label><span data-ur="Per unit rate" data-en="Rate per unit">Per unit rate</span>
         <input id="rate" type="number" min="0" step="0.01" value="40"></label>
-      <label><span data-ur="Mahinay ke units (bill par likhay hotay hain)" data-en="Monthly units (written on your bill)">Mahinay ke units (bill par likhay hotay hain)</span>
+      <label><span data-ur="Mahinay ke units" data-en="Monthly units">Mahinay ke units</span>
         <input id="monthly-units" type="number" min="0" step="1" placeholder="e.g. 300"></label>
       <label><span data-ur="Ya mahinay ka bill amount" data-en="Or monthly bill amount">Ya mahinay ka bill amount</span>
         <input id="monthly-bill" type="number" min="0" step="1" placeholder="e.g. 12000"></label>
     </div>
     <div class="bill-box">
-      <h3 data-ur="Purana bill upload karen — baaki kaam system karega" data-en="Upload your old bill — the system does the rest">Purana bill upload karen — baaki kaam system karega</h3>
-      <p class="small" data-ur="Bill ki photo upload karen. System pichlay mahinon ki reading parhega, pehchanega ke bill ghar ka hai, dukan ka, tubewell ka ya atta chakki ka, aur usi hisab se forecast banayega." data-en="Upload a photo of your bill. The system reads past months, detects home, shop, tubewell or flour mill, and forecasts accordingly.">Bill ki photo upload karen. System pichlay mahinon ki reading parhega, pehchanega ke bill ghar ka hai, dukan ka, tubewell ka ya atta chakki ka, aur usi hisab se forecast banayega.</p>
+      <h3 data-ur="Purana bill upload karen" data-en="Upload old bill">Purana bill upload karen</h3>
+      
       <input id="bill-file" type="file" accept="image/*,.pdf">
       <p class="small" id="bill-status"></p>
       <div class="grid">
-        <label><span data-ur="Bill kis ka hai? (system khud pehchanega, galat ho to badal den)" data-en="Bill type (auto-detected, change if wrong)">Bill kis ka hai? (system khud pehchanega, galat ho to badal den)</span>
+        <label><span data-ur="Bill type" data-en="Bill type">Bill type</span>
           <select id="bill-type">
             <option value="home">Ghar (Domestic)</option>
             <option value="shop">Dukan (Commercial)</option>
             <option value="tubewell">Tubewell (Agricultural)</option>
             <option value="chakki">Atta Chakki / Mill (Industrial)</option>
           </select></label>
-        <label><span data-ur="India ho to state (free units wahan hain)" data-en="If India, state (free units there)">India ho to state (free units wahan hain)</span>
+        <label><span data-ur="State" data-en="State">State</span>
           <select id="in-state"><option value="delhi">Delhi — 200 units free</option><option value="punjab">Punjab — 300 units free</option><option value="other">Other state</option></select></label>
-        <label><span data-ur="Pichlay mahinon ke units (comma se alag, purana pehle)" data-en="Past months units (comma separated, oldest first)">Pichlay mahinon ke units (comma se alag, purana pehle)</span>
+        <label><span data-ur="Pichlay mahinon ke units" data-en="Past months units">Pichlay mahinon ke units</span>
           <input id="bill-history" type="text" placeholder="e.g. 210, 260, 340, 420, 380, 300"></label>
       </div>
     </div>
@@ -109,7 +109,7 @@
     <div id="appliances"></div>
     <button id="add-appliance" class="secondary" data-ur="+ Aur appliance add karen" data-en="+ Add another appliance">+ Aur appliance add karen</button>
     <details>
-      <summary data-ur="Agar aapke paas meter readings ki CSV file hai to yahan upload karen (optional, forecast aur behtar hoga)" data-en="If you have a meter readings CSV file, upload it here (optional, forecast gets better)">Agar aapke paas meter readings ki CSV file hai to yahan upload karen (optional, forecast aur behtar hoga)</summary>
+      <summary data-ur="Meter readings CSV (optional)" data-en="Meter readings CSV (optional)">Meter readings CSV (optional)</summary>
       <p class="small">CSV format: <code>timestamp,kw</code> &nbsp;ya&nbsp; <code>date,units</code> — har row ek ghanta ya ek din.</p>
       <input id="csv" type="file" accept=".csv,text/csv">
       <p class="small" id="csv-status"></p>
@@ -123,7 +123,7 @@
     <button id="run" class="primary" data-ur="Mera forecast banao" data-en="Make my forecast">Mera forecast banao</button>
     <div class="bill-box" id="monthly-check" hidden>
       <h3 data-ur="Naya mahina, naya bill" data-en="New month, new bill">Naya mahina, naya bill</h3>
-      <p class="small" data-ur="Is mahinay ke units likh den ya naya bill upload karen. System history mein add karke next month ki prediction aur sahi kar dega." data-en="Enter this month's units or upload the new bill. It joins your history and improves next month's prediction.">Is mahinay ke units likh den ya naya bill upload karen. System history mein add karke next month ki prediction aur sahi kar dega.</p>
+      
       <input id="new-month-units" type="number" min="0" placeholder="e.g. 340">
       <button id="new-month-save" class="secondary" data-ur="Save karen" data-en="Save">Save karen</button>
       <p class="small" id="monthly-status"></p>
