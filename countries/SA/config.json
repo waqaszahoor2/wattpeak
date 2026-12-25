@@ -1,0 +1,31 @@
+{
+  "country": "Saudi Arabia",
+  "currency": "SAR",
+  "billing": "two-band-6000",
+  "free_units": null,
+  "bands": {
+    "home": [
+      0.18,
+      0.3
+    ],
+    "shop": [
+      0.22,
+      0.32
+    ],
+    "tubewell": [
+      0.18,
+      0.22
+    ],
+    "chakki": [
+      0.2,
+      0.2
+    ]
+  },
+  "extras": "15% VAT; new fixed charge from 1 Jan 2027",
+  "features": [
+    "bill-type",
+    "6000-band-warning",
+    "history-trend"
+  ],
+  "source": "SERA/SEC tariff to 31 Dec 2026"
+}
