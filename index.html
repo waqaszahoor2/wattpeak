@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WattPeak P53 — Household Electricity Load Forecasting and Peak Detection</title>
+<meta name="description" content="WattPeak P53 by Waqas Zahoor (2023-UAM-4658): household electricity load forecasting, peak detection and scalability benchmarking on the UCI household power consumption dataset.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <p class="kicker">P53 · Data Science / Machine Learning / Energy</p>
+  <h1>WattPeak P53</h1>
+  <p class="subtitle">Household Electricity Load Forecasting and Peak Detection</p>
+  <p class="student">Waqas Zahoor · 2023-UAM-4658</p>
+  <p class="note">Every number on this page comes from logged experiments in this repository. No invented accuracy, no hidden test-set tuning.</p>
+</header>
+
+<main>
+  <section id="audit"><h2>Dataset audit</h2><div class="cards" id="audit-cards">Loading…</div>
+    <p class="small">UCI Individual Household Electric Power Consumption — one household in Sceaux, France, Dec 2006–Nov 2010. Results prove method and scalability; they do not generalise to Pakistan or modern households without new data.</p>
+  </section>
+
+  <section><h2>Forecasting results (untouched 2010 test set)</h2>
+    <div class="toggle">
+      <button data-horizon="1" class="active">Next 1 hour</button>
+      <button data-horizon="24">Next 24 hours</button>
+    </div>
+    <div id="model-table">Loading…</div>
+    <h3>Actual vs predicted — last 14 test days (best model)</h3>
+    <canvas id="chart" width="1100" height="340" aria-label="Actual versus predicted hourly load chart"></canvas>
+    <p class="small"><span class="swatch actual"></span> Actual kW &nbsp; <span class="swatch predicted"></span> Predicted kW</p>
+  </section>
+
+  <section><h2>Peak detection</h2><div id="peak-table">Loading…</div>
+    <p class="small">Peak = hourly load at or above the 95th percentile of the training period only. Actual peaks, predicted peaks and unusual consumption are reported separately.</p>
+  </section>
+
+  <section><h2>Scalability benchmark</h2><div id="scale-table">Loading…</div>
+    <p class="small">Scaled data are replicated copies of the same household for throughput and resource measurement only — never independent real-world observations.</p>
+  </section>
+
+  <section><h2>Method in one minute</h2>
+    <ol>
+      <li>Minute readings → hourly mean power (hours need ≥30 valid minutes).</li>
+      <li>Chronological split: train to 2008, validation 2009, test 2010.</li>
+      <li>Leakage-safe lags only — same-time sub-metering, voltage and intensity are excluded.</li>
+      <li>Persistence and seasonal-naïve baselines face the same test data as Ridge, Random Forest and XGBoost.</li>
+      <li>Peak threshold learned from training data only; evaluated on test data.</li>
+    </ol>
+  </section>
+</main>
+<footer>WattPeak P53 · Reproducible code, tests, report and experiment logs are in the GitHub repository.</footer>
+<script src="app.js"></script>
+</body>
+</html>
