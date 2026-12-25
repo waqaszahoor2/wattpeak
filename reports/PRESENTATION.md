@@ -1,6 +1,6 @@
-# WattPeak P53 — presentation outline
+# WattPeak — presentation outline
 
-1. Title: WattPeak P53 — Household Electricity Load Forecasting and
+1. Title: WattPeak — Household Electricity Load Forecasting and
    Peak Detection. Waqas Zahoor, 2023-UAM-4658.
 2. Problem: forecast consumption, detect peaks, prove scalability.
 3. Dataset: 2,075,259 minute readings, one household,

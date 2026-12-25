@@ -1,4 +1,4 @@
-# Phase log — WattPeak P53
+# Phase log — WattPeak
 
 | Phase | Objective | Evidence | Status |
 |---|---|---|---|

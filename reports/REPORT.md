@@ -1,4 +1,4 @@
-# WattPeak P53
+# WattPeak
 
 ## Household Electricity Load Forecasting and Peak Detection
 
