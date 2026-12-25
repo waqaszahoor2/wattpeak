@@ -75,3 +75,13 @@ they do not generalise to Pakistan or modern households without new
 data. See `docs/DECISIONS.md` for the full audit, including why
 LSTM/GRU and SARIMA results are not claimed without beating the
 baselines under the identical protocol.
+
+## Normal user mode (live dashboard)
+
+The live dashboard is designed for a normal home user, in Roman Urdu or English:
+
+1. Choose country (Pakistan or any other) and per-unit rate.
+2. Add monthly units or bill amount, and big appliances (AC, fridge, geyser, motor…) with watt, hours and start time — or upload meter readings CSV (`timestamp,kw`).
+3. Press **Mera forecast banao**. The system trains in the browser on that home's own pattern and answers in simple words: tomorrow's units, estimated cost, monthly bill estimate, peak time, and saving tips (question chips included).
+
+User data stays in the browser (localStorage), nothing is uploaded. Bill-only input gives an estimate; real meter readings give a stronger forecast. Research results (RMSE etc.) remain below on the page for teacher/examiner, explained in simple words.

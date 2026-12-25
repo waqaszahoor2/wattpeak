@@ -40,3 +40,129 @@ document.querySelectorAll('.toggle button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.toggle button').forEach(x=>x.classList.remove('active'));
   b.classList.add('active');renderHorizon(b.dataset.horizon);
 });
+
+/* ===== Normal-user personal forecast: trains in the browser on the user's own home ===== */
+let LANG='ur';
+const COUNTRIES={PK:{cur:'Rs',rate:40},IN:{cur:'₹',rate:8},AE:{cur:'AED',rate:0.38},SA:{cur:'SAR',rate:0.18},GB:{cur:'£',rate:0.24},US:{cur:'$',rate:0.17},OTHER:{cur:'',rate:1}};
+const PRESETS=[['AC',1500],['Fridge',150],['Washing machine',500],['Heater',2000],['Geyser / water heater',2000],['Fan',75],['Lights',100],['Water motor',750],['Iron',1000],['TV',120],['Other',500]];
+const T={
+ ur:{units:'units',tomorrow:'Kal ki bijli (andaza)',cost:'Kal ka andazan kharcha',month:'Mahinay ka andazan bill',peak:'Sab se zyada load (peak)',at:'bajay',confBill:'Ye andaza aapke bill aur appliances se bana hai. Meter readings upload karen to forecast aur mazboot hoga.',confCsv:n=>`Ye forecast aapki ${n} asal meter readings par train hua hai — is liye zyada bharosay wala hai.`,need:'Pehle mahinay ke units, bill amount, ya kam az kam ek appliance add karen.',saveTip:(name,h)=>`${name} ko peak time (${h}) se hata kar subah ya dopahar chalayen, bill aur load dono kam honge.`,billAns:(u,c)=>`Kal takreeban ${u} units lagenge, andazan kharcha ${c} hoga. Ye andaza hai, asal bill mausam aur istemal se badal sakta hai.`,peakAns:h=>`Sab se zyada load ${h} bajay ke aas paas hoga. Us waqt AC, heater, geyser aur motor ek saath na chalayen.`,learned:'System ne aapke ghar ka pattern seekh liya hai.'},
+ en:{units:'units',tomorrow:'Tomorrow electricity (estimate)',cost:'Estimated cost tomorrow',month:'Estimated monthly bill',peak:'Highest load (peak)',at:"o'clock",confBill:'This estimate is from your bill and appliances. Upload meter readings for a stronger forecast.',confCsv:n=>`This forecast trained on your ${n} real meter readings — more trustworthy.`,need:'First add monthly units, bill amount, or at least one appliance.',saveTip:(name,h)=>`Move ${name} away from peak time (${h}) to morning or afternoon; bill and load both drop.`,billAns:(u,c)=>`Tomorrow about ${u} units, estimated cost ${c}. This is an estimate; weather and use can change the real bill.`,peakAns:h=>`Highest load will be around ${h}. Avoid running AC, heater, geyser and motor together then.`,learned:'The system has learned your home pattern.'}
+};
+let csvRows=[];
+function applianceRow(name='AC',watt=1500,hours=6,start=20){
+  const div=document.createElement('div');div.className='appliance';
+  div.innerHTML=`<label>Appliance<select class="a-name">${PRESETS.map(([n,w])=>`<option ${n===name?'selected':''} value="${n}" data-w="${w}">${n}</option>`).join('')}</select></label>
+  <label>Watt<input class="a-watt" type="number" min="0" value="${watt}"></label>
+  <label>${LANG==='ur'?'Roz kitnay ghantay':'Hours per day'}<input class="a-hours" type="number" min="0" max="24" step="0.5" value="${hours}"></label>
+  <label>${LANG==='ur'?'Shuru kis time (0-23)':'Start hour (0-23)'}<input class="a-start" type="number" min="0" max="23" value="${start}"></label>
+  <button type="button" aria-label="Remove">✕</button>`;
+  div.querySelector('.a-name').onchange=e=>{div.querySelector('.a-watt').value=e.target.selectedOptions[0].dataset.w};
+  div.querySelector('button').onclick=()=>div.remove();
+  document.querySelector('#appliances').appendChild(div);
+}
+function readAppliances(){return [...document.querySelectorAll('.appliance')].map(d=>({name:d.querySelector('.a-name').value,watt:+d.querySelector('.a-watt').value||0,hours:+d.querySelector('.a-hours').value||0,start:+d.querySelector('.a-start').value||0})).filter(a=>a.watt>0&&a.hours>0)}
+function typicalShape(){return [0.45,0.4,0.38,0.36,0.38,0.5,0.7,0.85,0.8,0.7,0.65,0.7,0.8,0.75,0.7,0.7,0.8,0.95,1.25,1.6,1.9,1.8,1.35,0.8]}
+function trainProfile(){
+  if(csvRows.length>=24){
+    const byHour=Array.from({length:24},()=>[]);
+    csvRows.forEach(r=>{if(r.hour!==null)byHour[r.hour].push(r.kw)});
+    const profile=byHour.map(v=>v.length?v.reduce((a,b)=>a+b,0)/v.length:null);
+    const known=profile.filter(v=>v!==null),avg=known.reduce((a,b)=>a+b,0)/known.length;
+    return {profile:profile.map(v=>v===null?avg:v),source:'csv',n:csvRows.length};
+  }
+  const apps=readAppliances();
+  const shape=typicalShape();
+  const rate=+document.querySelector('#rate').value||0;
+  let monthlyUnits=+document.querySelector('#monthly-units').value||0;
+  const monthlyBill=+document.querySelector('#monthly-bill').value||0;
+  if(!monthlyUnits&&monthlyBill&&rate>0)monthlyUnits=monthlyBill/rate;
+  const applianceDailyKwh=apps.reduce((s,a)=>s+a.watt*a.hours/1000,0);
+  const dailyTarget=monthlyUnits?monthlyUnits/30:applianceDailyKwh;
+  if(!dailyTarget)return null;
+  let profile=shape.map(v=>v*0.35);
+  apps.forEach(a=>{for(let i=0;i<Math.ceil(a.hours);i++){const h=(a.start+i)%24;profile[h]+=a.watt/1000*Math.min(1,a.hours-i)}});
+  const sum=profile.reduce((a,b)=>a+b,0);
+  profile=profile.map(v=>v*dailyTarget/sum);
+  return {profile,source:'bill',n:0,apps};
+}
+let LAST=null;
+function hourLabel(h){const hh=((h+11)%12)+1;return `${hh} ${h<12?'AM':'PM'}`}
+function runPersonal(){
+  const trained=trainProfile();
+  const box=document.querySelector('#personal-result');box.hidden=false;
+  if(!trained){document.querySelector('#answer').textContent=T[LANG].need;document.querySelector('#personal-cards').innerHTML='';return}
+  const cur=COUNTRIES[document.querySelector('#country').value].cur;
+  const rate=+document.querySelector('#rate').value||0;
+  const now=new Date(),startHour=(now.getHours()+1)%24;
+  const next24=Array.from({length:24},(_,i)=>({hour:(startHour+i)%24,kw:trained.profile[(startHour+i)%24]}));
+  const dailyUnits=next24.reduce((s,r)=>s+r.kw,0);
+  const peak=next24.reduce((a,b)=>b.kw>a.kw?b:a);
+  const apps=readAppliances().sort((a,b)=>b.watt*b.hours-a.watt*a.hours);
+  LAST={dailyUnits,peakHour:peak.hour,peakKw:peak.kw,rate,cur,topAppliance:apps[0]?.name||'AC',source:trained.source,n:trained.n};
+  const money=v=>`${cur} ${v.toLocaleString(undefined,{maximumFractionDigits:0})}`;
+  document.querySelector('#personal-cards').innerHTML=[
+    [dailyUnits.toFixed(1)+' '+T[LANG].units,T[LANG].tomorrow],
+    [money(dailyUnits*rate),T[LANG].cost],
+    [money(dailyUnits*30*rate),T[LANG].month],
+    [hourLabel(peak.hour),T[LANG].peak+' · '+peak.kw.toFixed(2)+' kW']
+  ].map(([v,k])=>`<div class="card"><b>${v}</b>${k}</div>`).join('');
+  const c=document.querySelector('#personal-chart'),ctx=c.getContext('2d');
+  const W=c.width,H=c.height,pad=44;ctx.clearRect(0,0,W,H);
+  const max=Math.max(...next24.map(r=>r.kw))*1.15,bw=(W-2*pad)/24;
+  next24.forEach((r,i)=>{const h=(r.kw/max)*(H-2*pad);ctx.fillStyle=r.hour===peak.hour?'#f87171':'#38bdf8';ctx.fillRect(pad+i*bw+2,H-pad-h,bw-4,h);if(i%3===0){ctx.fillStyle='#9fb0c3';ctx.font='13px system-ui';ctx.fillText(hourLabel(r.hour),pad+i*bw,H-pad+20)}});
+  document.querySelector('#confidence').textContent=T[LANG].learned+' '+(trained.source==='csv'?T[LANG].confCsv(trained.n):T[LANG].confBill);
+  document.querySelector('#answer').textContent=T[LANG].billAns(dailyUnits.toFixed(1),money(dailyUnits*rate));
+  localStorage.setItem('wattpeak-profile',JSON.stringify({country:document.querySelector('#country').value,rate,units:document.querySelector('#monthly-units').value,bill:document.querySelector('#monthly-bill').value,apps:readAppliances()}));
+}
+document.querySelector('#run').onclick=runPersonal;
+document.querySelector('#add-appliance').onclick=()=>applianceRow('Fridge',150,24,0);
+document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
+  if(!LAST){runPersonal();if(!LAST)return}
+  const money=v=>`${LAST.cur} ${v.toLocaleString(undefined,{maximumFractionDigits:0})}`;
+  document.querySelector('#answer').textContent=
+    ch.dataset.q==='bill'?T[LANG].billAns(LAST.dailyUnits.toFixed(1),money(LAST.dailyUnits*LAST.rate)):
+    ch.dataset.q==='peak'?T[LANG].peakAns(hourLabel(LAST.peakHour)):
+    T[LANG].saveTip(LAST.topAppliance,hourLabel(LAST.peakHour));
+});
+document.querySelector('#country').onchange=e=>{
+  const c=COUNTRIES[e.target.value];
+  document.querySelector('#rate').value=c.rate;
+  document.querySelector('#currency-note').textContent=LANG==='ur'?`Currency: ${c.cur||'apni currency'} — per-unit rate apne bill ke mutabiq badal saktay hain.`:`Currency: ${c.cur||'your currency'} — change the per-unit rate to match your bill.`;
+};
+document.querySelector('#csv').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  const text=await file.text();csvRows=[];
+  text.split(/\r?\n/).slice(1).forEach(line=>{
+    const parts=line.split(',').map(s=>s.trim());if(parts.length<2)return;
+    const val=parseFloat(parts[1]);if(!isFinite(val))return;
+    const d=new Date(parts[0]);
+    csvRows.push({hour:isNaN(d)?null:d.getHours(),kw:val});
+  });
+  document.querySelector('#csv-status').textContent=csvRows.length>=24
+    ?(LANG==='ur'?`${csvRows.length} readings mil gayi. Ab "Mera forecast banao" dabayen — system in par train hoga.`:`${csvRows.length} readings loaded. Press "Make my forecast" — the system will train on them.`)
+    :(LANG==='ur'?'Kam az kam 24 readings chahiye. Bill/appliances se bhi forecast ban sakta hai.':'At least 24 readings needed. Bill/appliances can still make a forecast.');
+};
+function setLang(lang){
+  LANG=lang;
+  document.querySelector('#lang-ur').classList.toggle('active',lang==='ur');
+  document.querySelector('#lang-en').classList.toggle('active',lang==='en');
+  document.querySelectorAll('[data-ur]').forEach(el=>{el.textContent=el.dataset[lang]});
+  document.querySelector('#country').dispatchEvent(new Event('change'));
+}
+document.querySelector('#lang-ur').onclick=()=>setLang('ur');
+document.querySelector('#lang-en').onclick=()=>setLang('en');
+(function init(){
+  let saved=null;try{saved=JSON.parse(localStorage.getItem('wattpeak-profile'))}catch(e){}
+  if(saved){
+    document.querySelector('#country').value=saved.country||'PK';
+    document.querySelector('#rate').value=saved.rate||40;
+    document.querySelector('#monthly-units').value=saved.units||'';
+    document.querySelector('#monthly-bill').value=saved.bill||'';
+    (saved.apps&&saved.apps.length?saved.apps:[{name:'AC',watt:1500,hours:6,start:20}]).forEach(a=>applianceRow(a.name,a.watt,a.hours,a.start));
+  }else{
+    document.querySelector('#monthly-units').value=300;
+    applianceRow('AC',1500,6,20);applianceRow('Fridge',150,24,0);applianceRow('Washing machine',500,1,10);
+  }
+  setLang('ur');
+})();

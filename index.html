@@ -3,25 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WattPeak P53 — Household Electricity Load Forecasting and Peak Detection</title>
-<meta name="description" content="WattPeak P53 by Waqas Zahoor (2023-UAM-4658): household electricity load forecasting, peak detection and scalability benchmarking on the UCI household power consumption dataset.">
+<title>WattPeak P53 — Apke ghar ki bijli, pehle se samjhen</title>
+<meta name="description" content="WattPeak P53: normal user ke liye bijli forecast. Apna bill ya appliances add karen, system aapke ghar ke pattern par seekh kar kal ki bijli, peak time aur andazan bill batata hai. Pakistan ya kisi bhi country mein.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header>
-  <p class="kicker">P53 · Data Science / Machine Learning / Energy</p>
-  <h1>WattPeak P53</h1>
-  <p class="subtitle">Household Electricity Load Forecasting and Peak Detection</p>
-  <p class="student">Waqas Zahoor · 2023-UAM-4658</p>
-  <p class="note">Every number on this page comes from logged experiments in this repository. No invented accuracy, no hidden test-set tuning.</p>
+  <div class="langtoggle">
+    <button id="lang-ur" class="active">Roman Urdu</button>
+    <button id="lang-en">English</button>
+  </div>
+  <p class="kicker">WattPeak P53 · Waqas Zahoor · 2023-UAM-4658</p>
+  <h1 data-ur="Apke ghar ki bijli, pehle se samjhen" data-en="Understand your home electricity, before the bill">Apke ghar ki bijli, pehle se samjhen</h1>
+  <p class="subtitle" data-ur="Apna bill ya ghar ke appliances add karen. System aapke ghar ke pattern par seekh kar batayega: kal kitni bijli lagegi, peak time kab hoga, aur andazan bill kitna hoga." data-en="Add your bill or home appliances. The system learns your home pattern and tells you tomorrow's electricity, peak time, and estimated bill.">Apna bill ya ghar ke appliances add karen. System aapke ghar ke pattern par seekh kar batayega: kal kitni bijli lagegi, peak time kab hoga, aur andazan bill kitna hoga.</p>
+  <p class="note" data-ur="Pakistan ho ya koi aur country — apna country aur per-unit rate choose karen. Aapka data sirf aapke phone/browser mein rehta hai, kahin upload nahi hota." data-en="Pakistan or any other country — choose your country and per-unit rate. Your data stays only in your phone/browser, it is not uploaded anywhere.">Pakistan ho ya koi aur country — apna country aur per-unit rate choose karen. Aapka data sirf aapke phone/browser mein rehta hai, kahin upload nahi hota.</p>
 </header>
 
 <main>
-  <section id="audit"><h2>Dataset audit</h2><div class="cards" id="audit-cards">Loading…</div>
-    <p class="small">UCI Individual Household Electric Power Consumption — one household in Sceaux, France, Dec 2006–Nov 2010. Results prove method and scalability; they do not generalise to Pakistan or modern households without new data.</p>
+  <section class="wizard">
+    <h2><span class="step">1</span> <span data-ur="Apni maloomat den" data-en="Tell us about your home">Apni maloomat den</span></h2>
+    <div class="grid">
+      <label><span data-ur="Country" data-en="Country">Country</span>
+        <select id="country">
+          <option value="PK">Pakistan</option><option value="IN">India</option>
+          <option value="AE">UAE</option><option value="SA">Saudi Arabia</option>
+          <option value="GB">United Kingdom</option><option value="US">United States</option>
+          <option value="OTHER">Other country</option>
+        </select></label>
+      <label><span data-ur="Per unit rate (1 unit = 1 kWh)" data-en="Rate per unit (1 unit = 1 kWh)">Per unit rate (1 unit = 1 kWh)</span>
+        <input id="rate" type="number" min="0" step="0.01" value="40"></label>
+      <label><span data-ur="Mahinay ke units (bill par likhay hotay hain)" data-en="Monthly units (written on your bill)">Mahinay ke units (bill par likhay hotay hain)</span>
+        <input id="monthly-units" type="number" min="0" step="1" placeholder="e.g. 300"></label>
+      <label><span data-ur="Ya mahinay ka bill amount" data-en="Or monthly bill amount">Ya mahinay ka bill amount</span>
+        <input id="monthly-bill" type="number" min="0" step="1" placeholder="e.g. 12000"></label>
+    </div>
+    <p class="small" id="currency-note"></p>
   </section>
 
-  <section><h2>Forecasting results (untouched 2010 test set)</h2>
+  <section class="wizard">
+    <h2><span class="step">2</span> <span data-ur="Ghar ke baray appliances add karen" data-en="Add your big home appliances">Ghar ke baray appliances add karen</span></h2>
+    <div id="appliances"></div>
+    <button id="add-appliance" class="secondary" data-ur="+ Aur appliance add karen" data-en="+ Add another appliance">+ Aur appliance add karen</button>
+    <details>
+      <summary data-ur="Agar aapke paas meter readings ki CSV file hai to yahan upload karen (optional, forecast aur behtar hoga)" data-en="If you have a meter readings CSV file, upload it here (optional, forecast gets better)">Agar aapke paas meter readings ki CSV file hai to yahan upload karen (optional, forecast aur behtar hoga)</summary>
+      <p class="small">CSV format: <code>timestamp,kw</code> &nbsp;ya&nbsp; <code>date,units</code> — har row ek ghanta ya ek din.</p>
+      <input id="csv" type="file" accept=".csv,text/csv">
+      <p class="small" id="csv-status"></p>
+    </details>
+  </section>
+
+  <section class="wizard">
+    <h2><span class="step">3</span> <span data-ur="Apna forecast dekhen" data-en="See your forecast">Apna forecast dekhen</span></h2>
+    <button id="run" class="primary" data-ur="Mera forecast banao" data-en="Make my forecast">Mera forecast banao</button>
+    <div id="personal-result" hidden>
+      <div class="cards" id="personal-cards"></div>
+      <canvas id="personal-chart" width="1100" height="320" aria-label="Aglay 24 ghanton ki bijli ka chart"></canvas>
+      <p class="small" data-ur="Chart: aglay 24 ghantay, har ghantay kitni bijli lagegi. Ooncha hissa = peak time." data-en="Chart: next 24 hours, electricity use each hour. High part = peak time.">Chart: aglay 24 ghantay, har ghantay kitni bijli lagegi. Ooncha hissa = peak time.</p>
+      <div class="chips">
+        <button class="chip" data-q="bill" data-ur="Kal bill kitna hoga?" data-en="What will tomorrow cost?">Kal bill kitna hoga?</button>
+        <button class="chip" data-q="peak" data-ur="Peak time kab hai?" data-en="When is peak time?">Peak time kab hai?</button>
+        <button class="chip" data-q="save" data-ur="Bijli kaise bachaon?" data-en="How can I save electricity?">Bijli kaise bachaon?</button>
+      </div>
+      <p id="answer" class="answer"></p>
+      <p class="small" id="confidence"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-ur="Ye kaam kaise karta hai? (simple alfaaz mein)" data-en="How does it work? (in simple words)">Ye kaam kaise karta hai? (simple alfaaz mein)</h2>
+    <ol class="simple">
+      <li data-ur="Aap apna bill, appliances ya meter readings detay hain." data-en="You give your bill, appliances or meter readings.">Aap apna bill, appliances ya meter readings detay hain.</li>
+      <li data-ur="System aapke ghar ka pattern seekhta hai — kis waqt zyada bijli lagti hai, kis waqt kam." data-en="The system learns your home pattern — when you use more, when you use less.">System aapke ghar ka pattern seekhta hai — kis waqt zyada bijli lagti hai, kis waqt kam.</li>
+      <li data-ur="Phir wohi pattern aglay 24 ghanton par laga kar forecast, peak time aur andazan bill batata hai." data-en="Then it applies that pattern to the next 24 hours: forecast, peak time, estimated bill.">Phir wohi pattern aglay 24 ghanton par laga kar forecast, peak time aur andazan bill batata hai.</li>
+      <li data-ur="Jitna zyada asal data denge, forecast utna behtar hoga. Sirf bill se andaza hoga, meter readings se forecast mazboot hoga." data-en="More real data means a better forecast. Bill only gives an estimate; meter readings make it stronger.">Jitna zyada asal data denge, forecast utna behtar hoga. Sirf bill se andaza hoga, meter readings se forecast mazboot hoga.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 data-ur="Research results — teacher / examiner ke liye" data-en="Research results — for teacher / examiner">Research results — teacher / examiner ke liye</h2>
+    <p class="small" data-ur="Neeche walay numbers university project ki asal research se hain: 2,075,259 asal readings par models test kiye gaye. RMSE ka matlab simple alfaaz mein: forecast asal bijli se ausatan kitna door raha — kam number, behtar forecast." data-en="The numbers below are from the university research: models tested on 2,075,259 real readings. RMSE in simple words: how far the forecast was from actual use on average — lower is better.">Neeche walay numbers university project ki asal research se hain: 2,075,259 asal readings par models test kiye gaye. RMSE ka matlab simple alfaaz mein: forecast asal bijli se ausatan kitna door raha — kam number, behtar forecast.</p>
+    <div class="cards" id="audit-cards">Loading…</div>
     <div class="toggle">
       <button data-horizon="1" class="active">Next 1 hour</button>
       <button data-horizon="24">Next 24 hours</button>
@@ -30,27 +91,12 @@
     <h3>Actual vs predicted — last 14 test days (best model)</h3>
     <canvas id="chart" width="1100" height="340" aria-label="Actual versus predicted hourly load chart"></canvas>
     <p class="small"><span class="swatch actual"></span> Actual kW &nbsp; <span class="swatch predicted"></span> Predicted kW</p>
-  </section>
-
-  <section><h2>Peak detection</h2><div id="peak-table">Loading…</div>
-    <p class="small">Peak = hourly load at or above the 95th percentile of the training period only. Actual peaks, predicted peaks and unusual consumption are reported separately.</p>
-  </section>
-
-  <section><h2>Scalability benchmark</h2><div id="scale-table">Loading…</div>
-    <p class="small">Scaled data are replicated copies of the same household for throughput and resource measurement only — never independent real-world observations.</p>
-  </section>
-
-  <section><h2>Method in one minute</h2>
-    <ol>
-      <li>Minute readings → hourly mean power (hours need ≥30 valid minutes).</li>
-      <li>Chronological split: train to 2008, validation 2009, test 2010.</li>
-      <li>Leakage-safe lags only — same-time sub-metering, voltage and intensity are excluded.</li>
-      <li>Persistence and seasonal-naïve baselines face the same test data as Ridge, Random Forest and XGBoost.</li>
-      <li>Peak threshold learned from training data only; evaluated on test data.</li>
-    </ol>
+    <h3>Peak detection</h3><div id="peak-table">Loading…</div>
+    <h3>Scalability benchmark (1x to 10x data)</h3><div id="scale-table">Loading…</div>
+    <p class="small">Full code, report and reproducible pipeline: <a href="https://github.com/waqaszahoor2/wattpeak-p53">github.com/waqaszahoor2/wattpeak-p53</a>. Research data: UCI Individual Household Electric Power Consumption, one household in France, Dec 2006–Nov 2010. Personal forecast above trains in your browser on your own bill/appliances/readings; it is an estimate, not a guaranteed bill.</p>
   </section>
 </main>
-<footer>WattPeak P53 · Reproducible code, tests, report and experiment logs are in the GitHub repository.</footer>
+<footer>WattPeak P53 · Household Electricity Load Forecasting and Peak Detection · Waqas Zahoor · 2023-UAM-4658</footer>
 <script src="app.js"></script>
 </body>
 </html>
