@@ -122,3 +122,23 @@ body.dark{--ink:#e8edf2;--soft:#a7b4c2;--line:#26374a;--bg:#0a1628;--white:#1022
 body.dark .card,body.dark .bill-box{background:#10223a}
 body.dark input,body.dark select{background:#0d1d33;color:#e8edf2;border-color:#26374a}
 body.dark canvas{background:#0d1d33}
+
+/* Professional pass — guide 2026-12-25 */
+body{font-size:16px}
+main,footer{max-width:1120px;padding:24px 20px}
+section{border-radius:16px;padding:32px;margin:24px 0}
+@media(min-width:900px){section{padding:48px}}
+h1{font-size:clamp(2.2rem,5vw,3.5rem)}
+h2{font-size:1.75rem}
+.card{border-radius:16px;padding:24px}
+.card b{font-size:1.75rem;font-weight:600}
+.primary,.cta{height:52px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;font-size:16px;padding:0 28px}
+.primary{width:100%}
+.secondary{height:52px;border-radius:12px;font-size:16px;padding:0 24px}
+input,select{min-height:52px;border-radius:12px;font-size:16px;padding:12px 14px}
+input:focus,select:focus{outline:2px solid var(--orange);outline-offset:1px}
+label{font-size:14px;font-weight:500}
+.bill-box{border-radius:16px;padding:24px}
+.topbar{padding:16px 20px;max-width:1120px}
+.hero-copy{padding:64px 20px 80px;max-width:1120px}
+.welcome-card{border-radius:16px}
