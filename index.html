@@ -5,22 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WattPeak — Apke ghar ki bijli, pehle se samjhen</title>
 <meta name="description" content="WattPeak: normal user ke liye bijli forecast. Apna bill ya appliances add karen, system aapke ghar ke pattern par seekh kar kal ki bijli, peak time aur andazan bill batata hai. Pakistan ya kisi bhi country mein.">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <div class="langtoggle">
-    <button id="lang-ur" class="active">Roman Urdu</button>
-    <button id="lang-en">English</button>
+<header class="hero">
+  <nav class="topbar">
+    <a class="brand" href="#"><img src="logo.svg" alt="WattPeak logo" width="44" height="44"><span>WattPeak</span></a>
+    <div class="langtoggle">
+      <button id="lang-ur" class="active">Roman Urdu</button>
+      <button id="lang-en">English</button>
+    </div>
+  </nav>
+  <div class="hero-copy">
+    <p class="kicker" data-ur="Ghar ki bijli forecast" data-en="Home electricity forecast">Ghar ki bijli forecast</p>
+    <h1 data-ur="Kal ki bijli, aaj janen." data-en="Tomorrow's electricity, known today.">Kal ki bijli, aaj janen.</h1>
+    <p class="subtitle" data-ur="Bill add karen. Peak time aur andazan bill dekhen." data-en="Add your bill. See peak time and estimated bill.">Bill add karen. Peak time aur andazan bill dekhen.</p>
+    <div class="hero-actions">
+      <a class="cta" href="#forecast" data-ur="Mera forecast banao" data-en="Make my forecast">Mera forecast banao</a>
+      <a class="cta ghost" href="#how" data-ur="Kaise kaam karta hai" data-en="How it works">Kaise kaam karta hai</a>
+    </div>
+    <p class="note" data-ur="Data sirf aapke phone mein." data-en="Your data stays on your phone.">Data sirf aapke phone mein.</p>
   </div>
-  <p class="kicker">WattPeak · Waqas Zahoor · 2023-UAM-4658</p>
-  <h1 data-ur="Apke ghar ki bijli, pehle se samjhen" data-en="Understand your home electricity, before the bill">Apke ghar ki bijli, pehle se samjhen</h1>
-  <p class="subtitle" data-ur="Apna bill ya ghar ke appliances add karen. System aapke ghar ke pattern par seekh kar batayega: kal kitni bijli lagegi, peak time kab hoga, aur andazan bill kitna hoga." data-en="Add your bill or home appliances. The system learns your home pattern and tells you tomorrow's electricity, peak time, and estimated bill.">Apna bill ya ghar ke appliances add karen. System aapke ghar ke pattern par seekh kar batayega: kal kitni bijli lagegi, peak time kab hoga, aur andazan bill kitna hoga.</p>
-  <p class="note" data-ur="Pakistan ho ya koi aur country — apna country aur per-unit rate choose karen. Aapka data sirf aapke phone/browser mein rehta hai, kahin upload nahi hota." data-en="Pakistan or any other country — choose your country and per-unit rate. Your data stays only in your phone/browser, it is not uploaded anywhere.">Pakistan ho ya koi aur country — apna country aur per-unit rate choose karen. Aapka data sirf aapke phone/browser mein rehta hai, kahin upload nahi hota.</p>
+  <div class="hero-photo" role="img" aria-label="Workers maintaining an electricity grid substation"></div>
 </header>
 
 <main>
-  <section class="wizard">
+<section class="features">
+    <h2 data-ur="Aapke liye kya hai" data-en="What you get">Aapke liye kya hai</h2>
+    <div class="cards">
+      <div class="card"><b data-ur="Kal ke units" data-en="Tomorrow's units">Kal ke units</b><span data-ur="Kal kitni bijli lagegi, pehle se pata." data-en="Know tomorrow's use in advance.">Kal kitni bijli lagegi, pehle se pata.</span></div>
+      <div class="card"><b data-ur="Peak time" data-en="Peak time">Peak time</b><span data-ur="Sab se zyada load kis waqt hoga." data-en="When load will be highest.">Sab se zyada load kis waqt hoga.</span></div>
+      <div class="card"><b data-ur="Andazan bill" data-en="Estimated bill">Andazan bill</b><span data-ur="Mahinay ka kharcha pehle se samjhen." data-en="Understand the month's cost early.">Mahinay ka kharcha pehle se samjhen.</span></div>
+    </div>
+  </section>
+  <section class="countries">
+    <h2 data-ur="Har country ka peak load" data-en="Peak load by country">Har country ka peak load</h2>
+    <div class="country-grid">
+      <div><span>Pakistan</span><b>24.7 GW</b><small>FY2024-25 · CPPA-G</small></div>
+      <div><span>India</span><b>249.9 GW</b><small>FY2024-25</small></div>
+      <div><span>UAE</span><b>33.7 GW</b><small>Aug 2026 · WAM</small></div>
+      <div><span>Saudi Arabia</span><b>77.1 GW</b><small>2025</small></div>
+      <div><span>United Kingdom</span><b>47.3 GW</b><small>Winter 2025/26 · GB</small></div>
+      <div><span>United States</span><b>759.2 GW</b><small>29 Jul 2025 · EIA</small></div>
+    </div>
+  </section>
+  <section class="wizard" id="forecast">
     <h2><span class="step">1</span> <span data-ur="Apni maloomat den" data-en="Tell us about your home">Apni maloomat den</span></h2>
     <div class="grid">
       <label><span data-ur="Country" data-en="Country">Country</span>
@@ -69,7 +99,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="how">
     <h2 data-ur="Ye kaam kaise karta hai? (simple alfaaz mein)" data-en="How does it work? (in simple words)">Ye kaam kaise karta hai? (simple alfaaz mein)</h2>
     <ol class="simple">
       <li data-ur="Aap apna bill, appliances ya meter readings detay hain." data-en="You give your bill, appliances or meter readings.">Aap apna bill, appliances ya meter readings detay hain.</li>
@@ -96,7 +126,7 @@
     <p class="small">Full code, report and reproducible pipeline: <a href="https://github.com/waqaszahoor2/wattpeak">github.com/waqaszahoor2/wattpeak</a>. Research data: UCI Individual Household Electric Power Consumption, one household in France, Dec 2006–Nov 2010. Personal forecast above trains in your browser on your own bill/appliances/readings; it is an estimate, not a guaranteed bill.</p>
   </section>
 </main>
-<footer>WattPeak · Household Electricity Load Forecasting and Peak Detection · Waqas Zahoor · 2023-UAM-4658</footer>
+<footer><img src="logo.svg" alt="" width="28" height="28"> WattPeak · Household Electricity Load Forecasting and Peak Detection · Waqas Zahoor · 2023-UAM-4658</footer>
 <script src="app.js"></script>
 </body>
 </html>
