@@ -392,9 +392,9 @@ document.querySelector('#set-theme')?.addEventListener('change',e=>applyTheme(e.
   const box=document.querySelector('#welcome');
   if(!box) return;
   let seen=false; try{seen=localStorage.getItem('wattpeak-welcome-seen')==='1'}catch(e){}
-  if(!seen) box.hidden=false;
+  if(!seen){box.hidden=false;document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden'}
   const close=(go)=>{
-    box.hidden=true;
+    box.hidden=true;document.body.style.overflow='';document.documentElement.style.overflow='';
     try{localStorage.setItem('wattpeak-welcome-seen','1')}catch(e){}
     if(go) document.querySelector('#forecast')?.scrollIntoView({behavior:'smooth'});
   };
