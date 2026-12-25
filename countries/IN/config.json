@@ -1,0 +1,57 @@
+{
+  "country": "India",
+  "currency": "Rs",
+  "billing": "telescopic-slabs-state-wise",
+  "free_units": {
+    "Delhi": 200,
+    "Punjab": 300,
+    "Karnataka": 200,
+    "Bihar": 125
+  },
+  "states": {
+    "delhi": [
+      [
+        200,
+        3.0
+      ],
+      [
+        400,
+        4.5
+      ],
+      [
+        800,
+        6.5
+      ],
+      [
+        1200,
+        7.0
+      ],
+      [
+        null,
+        8.0
+      ]
+    ],
+    "punjab": [
+      [
+        300,
+        3.85
+      ],
+      [
+        null,
+        7.05
+      ]
+    ]
+  },
+  "types": {
+    "home": "state slabs",
+    "shop": "state commercial",
+    "tubewell": "Punjab free for farmers",
+    "chakki": "industrial state-wise"
+  },
+  "features": [
+    "state-selector",
+    "free-units-cliff",
+    "history-trend"
+  ],
+  "source": "State DISCOM tariff orders FY2026-27"
+}
