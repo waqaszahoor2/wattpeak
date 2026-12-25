@@ -194,8 +194,7 @@ document.querySelector('#lang-en')?.addEventListener('click',()=>setLang('en'));
     document.querySelector('#monthly-bill').value=saved.bill||'';
     (saved.apps&&saved.apps.length?saved.apps:[{name:'AC',watt:1500,hours:6,start:20}]).forEach(a=>applianceRow(a.name,a.watt,a.hours,a.start));
   }else{
-    document.querySelector('#monthly-units').value=300;
-    applianceRow('AC',1500,6,20);applianceRow('Fridge',150,24,0);applianceRow('Washing machine',500,1,10);
+    applianceRow('AC',1500,6,20);
   }
   setLang(localStorage.getItem('wattpeak-lang')||'en');
 })();
