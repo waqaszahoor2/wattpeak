@@ -1,0 +1,30 @@
+{
+  "country": "UAE",
+  "currency": "AED",
+  "billing": "telescopic-slabs-emirate-wise",
+  "free_units": null,
+  "dubai_dewa_slabs": [
+    [
+      2000,
+      0.23
+    ],
+    [
+      4000,
+      0.28
+    ],
+    [
+      6000,
+      0.32
+    ],
+    [
+      null,
+      0.38
+    ]
+  ],
+  "extras": "fuel surcharge ~0.06/kWh monthly, meter charge, housing fee, 5% VAT",
+  "features": [
+    "emirate-note",
+    "history-trend"
+  ],
+  "source": "DEWA tariff"
+}
