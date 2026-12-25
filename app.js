@@ -432,9 +432,9 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
   const start=e=>{e.preventDefault();showScreen(1)};
   document.querySelector('#hero-start')?.addEventListener('click',start);
   const popup=document.querySelector('#how-popup');
-  const openHow=e=>{e.preventDefault();e.stopPropagation();popup.hidden=false;popup.style.display='flex';requestAnimationFrame(()=>requestAnimationFrame(()=>popup.classList.add('open')))};
-  const closeHow=()=>{popup.classList.remove('open');setTimeout(()=>{popup.hidden=true;popup.style.display='none'},450)};
-  document.querySelector('#how-open')?.addEventListener('click',openHow);
+  const openHow=e=>{e.preventDefault();e.stopPropagation();popup.hidden=false;popup.removeAttribute('hidden');popup.style.display='flex';popup.style.opacity='1';popup.classList.add('open')};
+  const closeHow=()=>{popup.classList.remove('open');popup.style.opacity='0';setTimeout(()=>{popup.hidden=true;popup.style.display='none'},450)};
+  const howBtn=document.querySelector('#how-open');if(howBtn){howBtn.addEventListener('click',openHow);howBtn.onclick=openHow}
   document.querySelector('#how-close')?.addEventListener('click',closeHow);
   popup?.addEventListener('click',e=>{if(e.target===popup)closeHow()});
   document.querySelector('#how-start')?.addEventListener('click',()=>{closeHow();showScreen(1)});
