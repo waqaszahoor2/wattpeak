@@ -457,3 +457,11 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
     back.classList.add('back-top');
   });
 })();
+
+
+/* Popup buttons delegation: X aur start hamesha kaam karen */
+document.addEventListener('click',e=>{
+  const popup=document.querySelector('#how-popup');if(!popup)return;
+  if(e.target.closest('#how-close')){popup.classList.remove('open');popup.style.opacity='0';setTimeout(()=>{popup.hidden=true;popup.style.display='none'},450)}
+  if(e.target.closest('#how-start')){popup.classList.remove('open');popup.style.opacity='0';setTimeout(()=>{popup.hidden=true;popup.style.display='none'},450);showScreen(1)}
+});
