@@ -54,15 +54,15 @@ let csvRows=[];
 function applianceRow(name='AC',watt=1500,hours=6,start=20){
   const div=document.createElement('div');div.className='appliance';
   div.innerHTML=`<label>Appliance<select class="a-name">${PRESETS.map(([n,w])=>`<option ${n===name?'selected':''} value="${n}" data-w="${w}">${n}</option>`).join('')}</select></label>
-  <label>Watt<input class="a-watt" type="number" min="0" value="${watt}"></label>
-  <label>${LANG==='ur'?'Roz kitnay ghantay':'Hours per day'}<input class="a-hours" type="number" min="0" max="24" step="0.5" value="${hours}"></label>
-  <label>${LANG==='ur'?'Shuru kis time (0-23)':'Start hour (0-23)'}<input class="a-start" type="number" min="0" max="23" value="${start}"></label>
+  <label>Watt<input class="a-watt" type="number" min="0" placeholder="e.g. ${watt}" data-default="${watt}"></label>
+  <label>${LANG==='ur'?'Roz kitnay ghantay':'Hours per day'}<input class="a-hours" type="number" min="0" max="24" step="0.5" placeholder="e.g. ${hours}" data-default="${hours}"></label>
+  <label>${LANG==='ur'?'Shuru kis time (0-23)':'Start hour (0-23)'}<input class="a-start" type="number" min="0" max="23" placeholder="e.g. ${start}" data-default="${start}"></label>
   <button type="button" class="remove-btn" aria-label="Clear appliance" title="Clear">Clear</button>`;
-  div.querySelector('.a-name').onchange=e=>{div.querySelector('.a-watt').value=e.target.selectedOptions[0].dataset.w};
+  div.querySelector('.a-name').onchange=e=>{const w=div.querySelector('.a-watt');w.placeholder='e.g. '+e.target.selectedOptions[0].dataset.w;w.dataset.default=e.target.selectedOptions[0].dataset.w};
   div.querySelector('button').onclick=()=>div.remove();
   document.querySelector('#appliances').appendChild(div);
 }
-function readAppliances(){return [...document.querySelectorAll('.appliance')].map(d=>({name:d.querySelector('.a-name').value,watt:Math.max(0,+d.querySelector('.a-watt').value||0),hours:Math.min(24,Math.max(0,+d.querySelector('.a-hours').value||0)),start:((Math.floor(+d.querySelector('.a-start').value||0)%24)+24)%24})).filter(a=>a.watt>0&&a.hours>0)}
+function readAppliances(){return [...document.querySelectorAll('.appliance')].map(d=>({name:d.querySelector('.a-name').value,watt:Math.max(0,+d.querySelector('.a-watt').value||+d.querySelector('.a-watt').dataset.default||0),hours:Math.min(24,Math.max(0,+d.querySelector('.a-hours').value||+d.querySelector('.a-hours').dataset.default||0)),start:((Math.floor((d.querySelector('.a-start').value===''?+d.querySelector('.a-start').dataset.default:+d.querySelector('.a-start').value)||0)%24)+24)%24})).filter(a=>a.watt>0&&a.hours>0)}
 function typicalShape(type){
   const shapes={
     home:[0.45,0.4,0.38,0.36,0.38,0.5,0.7,0.85,0.8,0.7,0.65,0.7,0.8,0.75,0.7,0.7,0.8,0.95,1.25,1.6,1.9,1.8,1.35,0.8],
@@ -96,7 +96,7 @@ function trainProfile(){
   }
   const apps=readAppliances();
   const shape=typicalShape(document.querySelector('#bill-type')?.value||'home');
-  const rate=Math.max(0,+document.querySelector('#rate').value||0);
+  const rate=Math.max(0,+document.querySelector('#rate').value||(COUNTRIES[document.querySelector('#country').value]?.rate||40));
   let monthlyUnits=Math.min(1000000,Math.max(0,+document.querySelector('#monthly-units').value||0));if(!isFinite(monthlyUnits))monthlyUnits=0;
   const monthlyBill=Math.max(0,+document.querySelector('#monthly-bill').value||0);
   if(!monthlyUnits&&monthlyBill&&rate>0)monthlyUnits=monthlyBill/rate;
@@ -118,7 +118,7 @@ function runPersonal(){
   const box=document.querySelector('#personal-result');box.hidden=false;
   if(!trained){document.querySelector('#answer').textContent=T[LANG].need;document.querySelector('#personal-cards').innerHTML='';return}
   const cur=COUNTRIES[document.querySelector('#country').value].cur;
-  const rate=Math.max(0,+document.querySelector('#rate').value||0);
+  const rate=Math.max(0,+document.querySelector('#rate').value||(COUNTRIES[document.querySelector('#country').value]?.rate||40));
   const now=new Date(),startHour=(now.getHours()+1)%24;
   const next24=Array.from({length:24},(_,i)=>({hour:(startHour+i)%24,kw:trained.profile[(startHour+i)%24]}));
   const dailyUnits=next24.reduce((s,r)=>s+r.kw,0);
@@ -165,7 +165,7 @@ document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
 document.querySelector('#country').onchange=e=>{
   const c=COUNTRIES[e.target.value];
   const st=document.querySelector('#in-state');if(st)st.closest('label').style.display=e.target.value==='IN'?'':'none';
-  document.querySelector('#rate').value=c.rate;
+  document.querySelector('#rate').placeholder='e.g. '+c.rate;
   document.querySelector('#currency-note').textContent=LANG==='ur'?`Currency: ${c.cur||'apni currency'} — per-unit rate apne bill ke mutabiq badal saktay hain.`:`Currency: ${c.cur||'your currency'} — change the per-unit rate to match your bill.`;
 };
 document.querySelector('#csv').onchange=async e=>{

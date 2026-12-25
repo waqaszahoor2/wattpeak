@@ -278,3 +278,6 @@ body.dark .model-wait-box{background:#0d1d33;color:#e8eef2}
 .remove-btn:hover{color:#f2c66d!important;border-bottom-color:#f2c66d!important;background:transparent!important}
 #how-popup.open{opacity:1!important;display:flex!important}
 #how-popup .popup{opacity:1}
+
+/* Dummy/example values: halke, highlight nahi, copy nahi hote (placeholder) */
+input::placeholder{color:rgba(148,163,184,.55)!important;font-weight:400;opacity:1}
