@@ -1,12 +1,12 @@
-"""Local Streamlit dashboard for WattPeak P53 (reads logged results only)."""
+"""Local Streamlit dashboard for WattPeak (reads logged results only)."""
 import json
 from pathlib import Path
 import pandas as pd
 import streamlit as st
 
 ROOT = Path(__file__).parent
-st.set_page_config(page_title="WattPeak P53", layout="wide")
-st.title("WattPeak P53")
+st.set_page_config(page_title="WattPeak", layout="wide")
+st.title("WattPeak")
 st.subheader("Household Electricity Load Forecasting and Peak Detection")
 st.caption("Waqas Zahoor · 2023-UAM-4658")
 data = json.loads((ROOT / "results.json").read_text())

@@ -1,4 +1,4 @@
-# WattPeak P53
+# WattPeak
 
 ## Household Electricity Load Forecasting and Peak Detection
 
@@ -6,7 +6,7 @@
 **Domain:** Data Science / Machine Learning / Energy  
 **Dataset:** [UCI Individual Household Electric Power Consumption](https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption)
 
-WattPeak P53 forecasts household electricity consumption, detects peak
+WattPeak forecasts household electricity consumption, detects peak
 demand with a separate peak-event classifier, and benchmarks accuracy,
 reliability and scalability (1× / 2× / 5× / 10×) under a leakage-safe,
 chronological evaluation protocol. Every number in the dashboard and
