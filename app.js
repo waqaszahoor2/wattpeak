@@ -125,10 +125,13 @@ function runPersonal(){
   const apps=readAppliances().sort((a,b)=>b.watt*b.hours-a.watt*a.hours);
   LAST={dailyUnits,peakHour:peak.hour,peakKw:peak.kw,rate,cur,topAppliance:apps[0]?.name||'AC',source:trained.source,n:trained.n};
   const money=v=>`${cur} ${v.toLocaleString(undefined,{maximumFractionDigits:0})}`;
+  const slab=slabBill(document.querySelector('#country').value,document.querySelector('#bill-type')?.value||'home',dailyUnits*30);
+  const monthlyCost=slab.cost!==null?slab.cost:dailyUnits*30*rate;
+  const slabEl=document.querySelector('#slab-info');if(slabEl)slabEl.textContent=slab.note;
   document.querySelector('#personal-cards').innerHTML=[
     [dailyUnits.toFixed(1)+' '+T[LANG].units,T[LANG].tomorrow],
-    [money(dailyUnits*rate),T[LANG].cost],
-    [money(dailyUnits*30*rate),T[LANG].month],
+    [money(monthlyCost/30),T[LANG].cost],
+    [money(monthlyCost),T[LANG].month],
     [hourLabel(peak.hour),T[LANG].peak+' · '+peak.kw.toFixed(2)+' kW']
   ].map(([v,k])=>`<div class="card"><b>${v}</b>${k}</div>`).join('');
   const c=document.querySelector('#personal-chart'),ctx=c.getContext('2d');
@@ -151,6 +154,7 @@ document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
 });
 document.querySelector('#country').onchange=e=>{
   const c=COUNTRIES[e.target.value];
+  const st=document.querySelector('#in-state');if(st)st.closest('label').style.display=e.target.value==='IN'?'':'none';
   document.querySelector('#rate').value=c.rate;
   document.querySelector('#currency-note').textContent=LANG==='ur'?`Currency: ${c.cur||'apni currency'} — per-unit rate apne bill ke mutabiq badal saktay hain.`:`Currency: ${c.cur||'your currency'} — change the per-unit rate to match your bill.`;
 };
@@ -194,6 +198,44 @@ document.querySelector('#lang-en').onclick=()=>setLang('en');
   setLang('ur');
 })();
 
+
+
+/* Country slab engine — researched tariffs, estimate only, asal bill final hai */
+function telescopic(units,slabs){let cost=0,prev=0;for(const [limit,rate] of slabs){const inSlab=Math.max(0,Math.min(units,limit)-prev);cost+=inSlab*rate;prev=limit;if(units<=limit)break}return cost}
+function slabBill(country,type,monthlyUnits){
+  const u=Math.max(0,monthlyUnits);let cost=null,note='';
+  if(country==='PK'){
+    const hist=billHistoryUnits();
+    const protectedUser=hist.length?hist.every(v=>v<=200):u<=200;
+    if(type==='shop')cost=u*37.44+1000,note='Dukan A-2: Rs 37.44/unit + Rs 1,000 fixed. Tax/FCA alag.';
+    else if(type==='tubewell')cost=Math.max(2000,u*28.90),note='Tubewell D-2: Rs 28.90/unit, minimum Rs 2,000 mahina. Tax alag.';
+    else if(type==='chakki')cost=u*26.23,note='Industrial B-1: Rs 26.23/unit. Tax/FCA alag.';
+    else if(protectedUser&&u<=200){cost=telescopic(u,[[100,10.54],[200,13.01]]);note='Protected slab: 1-100 Rs 10.54, 101-200 Rs 13.01. 200 se upar gaye to protected khatam aur rate saaray units par mehnga lagega.'}
+    else{const slabs=[[100,22.44],[200,28.91],[300,33.10],[400,36.46],[500,38.95],[600,40.22],[700,41.85],[Infinity,47.20]];const rate=slabs.find(s=>u<=s[0])[1];cost=u*rate;note=`Unprotected: Rs ${rate}/unit saaray units par. Agla slab cross karne par poora bill mehnga rate par chala jayega. Fixed charge, FCA, GST alag.`}
+  }else if(country==='IN'){
+    const st=document.querySelector('#in-state')?.value||'other';
+    if(st==='delhi'&&u<=200){cost=0;note='Delhi: 200 units tak free (opt-in). 201 par bill shuru ho jayega.'}
+    else if(st==='punjab'&&u<=300){cost=0;note='Punjab: 300 units mahina free. Us se upar slab lagega.'}
+    else if(st==='delhi'){cost=telescopic(u,[[200,3],[400,4.5],[800,6.5],[1200,7],[Infinity,8]]);note='Delhi slabs: 201-400 Rs 4.50, 401-800 Rs 6.50/unit. Fixed charge/duty alag.'}
+    else if(st==='punjab'){cost=telescopic(u,[[300,3.85],[Infinity,7.05]]);note='Punjab: 300 ke baad Rs 7.05/unit. Fixed charge alag.'}
+    else{cost=u*7;note='India har state ka rate alag hai — ye andaza hai, apna per-unit rate bill se check karen.'}
+  }else if(country==='AE'){
+    cost=telescopic(u,[[2000,0.23],[4000,0.28],[6000,0.32],[Infinity,0.38]]);
+    note='Dubai DEWA slabs AED: 2,000 tak 0.23, 4,000 tak 0.28, 6,000 tak 0.32, upar 0.38/unit. Fuel surcharge + 5% VAT alag.';
+  }else if(country==='SA'){
+    const bands={home:[0.18,0.30],shop:[0.22,0.32],tubewell:[0.18,0.22],chakki:[0.20,0.20]};
+    const [lo,hi]=bands[type]||bands.home;
+    cost=Math.min(u,6000)*lo+Math.max(0,u-6000)*hi;
+    note=`Saudi: 6,000 units tak SAR ${lo}/unit, upar SAR ${hi}/unit. 15% VAT alag.`;
+  }else if(country==='GB'){
+    cost=u*0.2632+30*0.5483;
+    note='UK: 26.32p/unit + 54.83p roz standing charge (Ofgem cap). Slab nahi, free units nahi.';
+  }else if(country==='US'){
+    cost=u*0.1723+15;
+    note='US average 17.23 cent/unit + takreeban $15 fixed. Har state ka rate alag hai.';
+  }
+  return {cost,note};
+}
 
 /* Bill upload: OCR reads past months + detects home/shop/tubewell/chakki */
 function detectBillType(text){

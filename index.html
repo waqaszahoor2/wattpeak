@@ -80,6 +80,8 @@
             <option value="tubewell">Tubewell (Agricultural)</option>
             <option value="chakki">Atta Chakki / Mill (Industrial)</option>
           </select></label>
+        <label><span data-ur="India ho to state (free units wahan hain)" data-en="If India, state (free units there)">India ho to state (free units wahan hain)</span>
+          <select id="in-state"><option value="delhi">Delhi — 200 units free</option><option value="punjab">Punjab — 300 units free</option><option value="other">Other state</option></select></label>
         <label><span data-ur="Pichlay mahinon ke units (comma se alag, purana pehle)" data-en="Past months units (comma separated, oldest first)">Pichlay mahinon ke units (comma se alag, purana pehle)</span>
           <input id="bill-history" type="text" placeholder="e.g. 210, 260, 340, 420, 380, 300"></label>
       </div>
@@ -102,6 +104,7 @@
   <section class="wizard">
     <h2><span class="step">3</span> <span data-ur="Apna forecast dekhen" data-en="See your forecast">Apna forecast dekhen</span></h2>
     <button id="run" class="primary" data-ur="Mera forecast banao" data-en="Make my forecast">Mera forecast banao</button>
+    <p class="small" id="slab-info"></p>
     <div id="personal-result" hidden>
       <div class="cards" id="personal-cards"></div>
       <canvas id="personal-chart" width="1100" height="320" aria-label="Aglay 24 ghanton ki bijli ka chart"></canvas>
