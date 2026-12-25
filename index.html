@@ -122,6 +122,16 @@
     <canvas id="chart" width="1100" height="340" aria-label="Actual versus predicted hourly load chart"></canvas>
     <p class="small"><span class="swatch actual"></span> Actual kW &nbsp; <span class="swatch predicted"></span> Predicted kW</p>
     <h3>Peak detection</h3><div id="peak-table">Loading…</div>
+    <h3 id="country-models" data-ur="Har country ka alag model — test results" data-en="Separate model per country — test results">Har country ka alag model — test results</h3>
+    <table><thead><tr><th>Country</th><th>Data</th><th>R²</th><th>Accuracy (100−WAPE)</th><th>Peak F1</th><th>Peak F2</th></tr></thead><tbody>
+    <tr><td>Pakistan</td><td>Hourly, 24h-ahead</td><td>0.965</td><td>95.6%</td><td>0.826</td><td>0.816</td></tr>
+    <tr><td>India</td><td>Hourly, 24h-ahead</td><td>0.742</td><td>97.5%</td><td>0.900</td><td>0.875</td></tr>
+    <tr><td>United Kingdom</td><td>Hourly, 24h-ahead</td><td>0.910</td><td>94.8%</td><td>0.699</td><td>0.693</td></tr>
+    <tr><td>United States</td><td>Hourly, 24h-ahead</td><td>0.961</td><td>97.7%</td><td>0.916</td><td>0.896</td></tr>
+    <tr><td>Saudi Arabia</td><td>Monthly, next-month</td><td>0.888</td><td>93.4%</td><td>—</td><td>—</td></tr>
+    <tr><td>UAE</td><td>Annual only</td><td>0.467</td><td>93.2%</td><td>—</td><td>—</td></tr>
+    </tbody></table>
+    <p class="small" data-ur="Country models poore mulk ke grid load par train hue hain, is liye accuracy zyada hai. UAE ka hourly open data nahi mila, sirf annual hai — is liye uska R² kam hai." data-en="Country models train on national grid load, so accuracy is higher. UAE hourly open data was not available, annual only — hence its lower R².">Country models poore mulk ke grid load par train hue hain, is liye accuracy zyada hai. UAE ka hourly open data nahi mila, sirf annual hai — is liye uska R² kam hai.</p>
     <h3>Scalability benchmark (1x to 10x data)</h3><div id="scale-table">Loading…</div>
     <p class="small">Full code, report and reproducible pipeline: <a href="https://github.com/waqaszahoor2/wattpeak">github.com/waqaszahoor2/wattpeak</a>. Research data: UCI Individual Household Electric Power Consumption, one household in France, Dec 2006–Nov 2010. Personal forecast above trains in your browser on your own bill/appliances/readings; it is an estimate, not a guaranteed bill.</p>
   </section>
@@ -129,23 +139,23 @@
 <footer><img src="logo.svg" alt="" width="28" height="28"> WattPeak · Household Electricity Load Forecasting and Peak Detection · Waqas Zahoor · 2023-UAM-4658</footer>
 <div id="welcome" class="welcome-backdrop" hidden>
   <div class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-    <button id="welcome-close" class="welcome-close" aria-label="Close">✕</button>
-    <div class="welcome-head">
-      <img src="logo.svg" alt="" width="46" height="46">
-      <div>
-        <h2 id="welcome-title" data-ur="WattPeak mein khush amdeed" data-en="Welcome to WattPeak">WattPeak mein khush amdeed</h2>
-        <p data-ur="Sirf 3 step mein apna forecast banayen." data-en="Make your forecast in just 3 steps.">Sirf 3 step mein apna forecast banayen.</p>
-      </div>
+    <div class="welcome-top">
+      <div class="welcome-brand"><img src="logo.svg" alt="" width="40" height="40"><span>WattPeak</span></div>
+      <button id="welcome-close" class="welcome-close" aria-label="Close">✕</button>
+      <h2 id="welcome-title" data-ur="Kal ki bijli, aaj janen." data-en="Tomorrow's electricity, known today.">Kal ki bijli, aaj janen.</h2>
+      <p data-ur="Pehli dafa aaye hain? Bas ye 3 step hain." data-en="First time here? Just these 3 steps.">Pehli dafa aaye hain? Bas ye 3 step hain.</p>
     </div>
     <ol class="welcome-steps">
-      <li><span>1</span><div><b data-ur="Country aur rate chunen" data-en="Choose country and rate">Country aur rate chunen</b><p data-ur="Pakistan ho ya koi aur country, per-unit rate likhen." data-en="Pakistan or any country, enter your per-unit rate.">Pakistan ho ya koi aur country, per-unit rate likhen.</p></div></li>
-      <li><span>2</span><div><b data-ur="Units ya bill likhen" data-en="Enter units or bill">Units ya bill likhen</b><p data-ur="Mahinay ke units bill par likhay hotay hain. Baray appliances bhi add kar sakte hain." data-en="Monthly units are printed on your bill. You can also add big appliances.">Mahinay ke units bill par likhay hotay hain. Baray appliances bhi add kar sakte hain.</p></div></li>
-      <li><span>3</span><div><b data-ur="Forecast dekhen" data-en="See your forecast">Forecast dekhen</b><p data-ur="Kal ke units, peak time aur andazan bill — sab ek jagah." data-en="Tomorrow's units, peak time and estimated bill — all in one place.">Kal ke units, peak time aur andazan bill — sab ek jagah.</p></div></li>
+      <li><span>1</span><div><b data-ur="Country aur rate chunen" data-en="Choose country and rate">Country aur rate chunen</b><p data-ur="Pakistan ho ya koi aur country — per-unit rate likhen." data-en="Pakistan or any country — enter the per-unit rate.">Pakistan ho ya koi aur country — per-unit rate likhen.</p></div></li>
+      <li><span>2</span><div><b data-ur="Units ya bill likhen" data-en="Enter units or bill">Units ya bill likhen</b><p data-ur="Mahinay ke units bill par likhay hotay hain. Baray appliances bhi add kar sakte hain." data-en="Monthly units are printed on your bill. Big appliances can be added too.">Mahinay ke units bill par likhay hotay hain. Baray appliances bhi add kar sakte hain.</p></div></li>
+      <li><span>3</span><div><b data-ur="Forecast dekhen" data-en="See your forecast">Forecast dekhen</b><p data-ur="Kal ke units, peak time aur andazan bill ek hi jagah." data-en="Tomorrow's units, peak time and estimated bill in one place.">Kal ke units, peak time aur andazan bill ek hi jagah.</p></div></li>
     </ol>
-    <p class="welcome-note" data-ur="Aapka data sirf aapke phone mein rehta hai." data-en="Your data stays only on your phone.">Aapka data sirf aapke phone mein rehta hai.</p>
-    <div class="welcome-actions">
-      <button id="welcome-skip" class="welcome-skip" data-ur="Skip karen" data-en="Skip">Skip karen</button>
-      <button id="welcome-start" class="welcome-start" data-ur="Shuru karen" data-en="Get started">Shuru karen</button>
+    <div class="welcome-foot">
+      <p data-ur="Data sirf aapke phone mein rehta hai." data-en="Your data stays only on your phone.">Data sirf aapke phone mein rehta hai.</p>
+      <div class="welcome-actions">
+        <button id="welcome-skip" class="welcome-skip" data-ur="Skip karen" data-en="Skip">Skip karen</button>
+        <button id="welcome-start" class="welcome-start" data-ur="Shuru karen" data-en="Get started">Shuru karen</button>
+      </div>
     </div>
   </div>
 </div>

@@ -76,21 +76,26 @@ summary{cursor:pointer;padding:10px 0}
   .appliance{grid-template-columns:1fr 1fr}
 }
 
-/* First-visit welcome popup */
-.welcome-backdrop{position:fixed;inset:0;z-index:50;background:rgba(6,12,22,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+/* First-visit welcome popup — same navy/photo/orange system as hero */
+.welcome-backdrop{position:fixed;inset:0;z-index:50;background:rgba(6,12,22,.74);display:flex;align-items:center;justify-content:center;padding:18px}
 .welcome-backdrop[hidden]{display:none}
-.welcome{position:relative;background:#fff;color:var(--ink);width:100%;max-width:520px;border-radius:16px;padding:30px;box-shadow:0 24px 60px rgba(0,0,0,.35);max-height:92vh;overflow:auto}
-.welcome-close{position:absolute;top:14px;right:14px;border:0;background:#eef1f4;color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:15px}
-.welcome-head{display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}
-.welcome-head h2{margin:0;font-size:1.45rem}
-.welcome-head p{margin:2px 0 0;color:var(--soft)}
-.welcome-steps{list-style:none;margin:20px 0;padding:0;display:grid;gap:18px}
-.welcome-steps li{display:flex;gap:14px;align-items:flex-start}
-.welcome-steps span{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
-.welcome-steps b{display:block;font-size:1.05rem}
-.welcome-steps p{margin:2px 0 0;color:var(--soft)}
-.welcome-note{color:var(--soft);font-size:.95rem;margin:0 0 20px}
+.welcome{background:#fff;color:var(--ink);width:100%;max-width:500px;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);max-height:94vh;overflow-y:auto}
+.welcome-top{position:relative;background:var(--navy) url("hero.jpg") right center/cover no-repeat;color:#fff;padding:22px 26px 30px}
+.welcome-top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 38%,rgba(10,22,40,.55) 72%,rgba(10,22,40,.15))}
+.welcome-top>*{position:relative}
+.welcome-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.welcome-close{position:absolute;top:16px;right:16px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.35);color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:14px}
+.welcome-top h2{margin:26px 0 6px;font-size:1.85rem;font-weight:800;letter-spacing:-.01em;line-height:1.15;max-width:310px}
+.welcome-top p{margin:0;color:#dbe4ee}
+.welcome-steps{list-style:none;margin:0;padding:24px 26px 6px;display:grid;gap:0}
+.welcome-steps li{position:relative;display:flex;gap:16px;padding-bottom:22px}
+.welcome-steps li:not(:last-child)::before{content:"";position:absolute;left:17px;top:40px;bottom:2px;width:2px;background:var(--line)}
+.welcome-steps span{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;position:relative;z-index:1}
+.welcome-steps b{display:block;font-size:1.04rem;font-weight:700;letter-spacing:-.005em;padding-top:5px}
+.welcome-steps p{margin:3px 0 0;color:var(--soft);line-height:1.5}
+.welcome-foot{padding:6px 26px 26px}
+.welcome-foot p{color:var(--soft);font-size:.93rem;margin:0 0 16px}
 .welcome-actions{display:flex;gap:12px}
-.welcome-skip{flex:1;cursor:pointer;background:#fff;border:1px solid #cbd5e1;color:var(--ink);border-radius:10px;padding:15px;font-size:17px;font-weight:600}
-.welcome-start{flex:2;cursor:pointer;background:var(--orange);border:0;color:#fff;border-radius:10px;padding:15px;font-size:17px;font-weight:800}
-@media(max-width:560px){.welcome{padding:24px 20px}.welcome-actions{flex-direction:column-reverse}}
+.welcome-skip{flex:1;cursor:pointer;background:#eef1f4;border:1px solid #dde3e8;color:var(--navy);border-radius:999px;padding:15px 10px;font:500 15.5px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.welcome-start{flex:2;cursor:pointer;background:var(--orange);border:1px solid var(--orange);color:#fff;border-radius:999px;padding:15px 10px;font:600 15.5px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;box-shadow:0 6px 16px rgba(249,115,22,.28)}
+@media(max-width:560px){.welcome-top{padding:20px 22px 26px}.welcome-steps{padding:22px 22px 4px}.welcome-foot{padding:4px 22px 22px}}
