@@ -200,3 +200,16 @@ input:focus,select:focus{outline:none;border-color:#d97706;box-shadow:0 0 0 3px 
 #personal-cards .card:nth-child(4){animation-delay:.66s}
 #personal-chart{transform-origin:bottom;animation:chartGrow 1.3s cubic-bezier(.25,.8,.35,1)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* App mode: ek waqt mein ek screen, neeche scroll nahi */
+body.app-mode header,body.app-mode #dashboard,body.app-mode #how,body.app-mode main>section:not([data-screen]){display:none!important}
+body:not(.app-mode) #screen-progress,body:not(.app-mode) [data-screen]{display:none!important}
+body.app-mode #screen-progress{display:flex}
+.popup-backdrop{position:fixed;inset:0;background:rgba(10,18,32,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;opacity:0;transition:opacity .45s ease}
+.popup-backdrop[hidden]{display:none}
+.popup-backdrop.open{opacity:1}
+.popup{background:#fff;color:#14202e;border-radius:20px;max-width:520px;width:100%;padding:28px;position:relative;transform:translateY(14px) scale(.98);transition:transform .55s cubic-bezier(.25,.8,.35,1)}
+.popup-backdrop.open .popup{transform:none}
+body.dark .popup{background:#0d1d33;color:#e8eef2}
+.popup-close{position:absolute;top:14px;right:14px;border:0;background:transparent;font-size:20px;cursor:pointer;color:inherit;padding:8px}
+@media(prefers-reduced-motion:reduce){.popup,.popup-backdrop{transition:none!important}}

@@ -21,8 +21,8 @@
     <h1 data-ur="Kal ki bijli, aaj janen." data-en="Tomorrow's electricity, known today.">Kal ki bijli, aaj janen.</h1>
     <p class="subtitle" data-ur="Bill add karen. Peak time aur andazan bill dekhen." data-en="Add your bill. See peak time and estimated bill.">Bill add karen. Peak time aur andazan bill dekhen.</p>
     <div class="hero-actions">
-      <a class="cta" href="#forecast" data-ur="Mera forecast banao" data-en="Make my forecast">Mera forecast banao</a>
-      <a class="cta ghost" href="#how" data-ur="Kaise kaam karta hai" data-en="How it works">Kaise kaam karta hai</a>
+      <a class="cta" href="#" id="hero-start" data-ur="Mera forecast banao" data-en="Make my forecast">Mera forecast banao</a>
+      <a class="cta ghost" href="#" id="how-open" data-ur="Kaise kaam karta hai" data-en="How it works">Kaise kaam karta hai</a>
     </div>
     <p class="note" data-ur="Data sirf aapke phone mein." data-en="Your data stays on your phone.">Data sirf aapke phone mein.</p>
   </div>
@@ -63,13 +63,14 @@
     <div class="cards" id="dash-cards"></div>
         <div class="screen-nav">
       <button class="primary" data-goto="1" data-ur="Naya bill / forecast" data-en="New bill / forecast">Naya bill / forecast</button>
-      <button class="secondary" data-goto="3" data-ur="Result dekhen" data-en="See result">Result dekhen</button>
+      <button class="secondary" data-goto="4" data-ur="Result dekhen" data-en="See result">Result dekhen</button>
     </div>
   </section>
 <div class="screen-progress" id="screen-progress">
     <span class="dot active" data-dot="1">1</span><span class="bar"></span>
     <span class="dot" data-dot="2">2</span><span class="bar"></span>
-    <span class="dot" data-dot="3">3</span>
+    <span class="dot" data-dot="3">3</span><span class="bar"></span>
+    <span class="dot" data-dot="4">4</span>
     <span class="screen-label" id="screen-label">Bill aur maloomat</span>
   </div>
 <section class="wizard" id="forecast" data-screen="1">
@@ -153,6 +154,12 @@
     </div>
   </section>
 
+  <section class="wizard" data-screen="4" hidden>
+    <h2><span class="step">4</span> <span data-ur="Aapka result" data-en="Your result">Aapka result</span></h2>
+    <div id="result-slot"></div>
+    <div class="screen-nav"><button class="secondary" data-goto="3" data-ur="← Wapis" data-en="← Back">← Wapis</button><button class="primary" id="go-home" data-ur="Home par jayen" data-en="Go home">Home par jayen</button></div>
+  </section>
+
   <section id="how">
     <h2 data-ur="Ye kaam kaise karta hai? (simple alfaaz mein)" data-en="How does it work? (in simple words)">Ye kaam kaise karta hai? (simple alfaaz mein)</h2>
     <ol class="simple">
@@ -221,5 +228,18 @@
   </div>
 </div>
 <script src="app.js"></script>
+<div id="how-popup" class="popup-backdrop" hidden>
+  <div class="popup" role="dialog" aria-modal="true" aria-label="Kaise kaam karta hai">
+    <button id="how-close" class="popup-close" aria-label="Band karen">✕</button>
+    <h2 data-ur="Ye kaam kaise karta hai?" data-en="How does it work?">Ye kaam kaise karta hai?</h2>
+    <ol class="simple">
+      <li data-ur="Aap apna bill, appliances ya meter readings detay hain." data-en="You give your bill, appliances or meter readings.">Aap apna bill, appliances ya meter readings detay hain.</li>
+      <li data-ur="System aapke ghar ka pattern seekhta hai — kis waqt zyada bijli lagti hai, kis waqt kam." data-en="The system learns your home pattern — when you use more, when you use less.">System aapke ghar ka pattern seekhta hai — kis waqt zyada bijli lagti hai, kis waqt kam.</li>
+      <li data-ur="Phir wohi pattern aglay 24 ghanton par laga kar forecast, peak time aur andazan bill batata hai." data-en="Then it applies that pattern to the next 24 hours: forecast, peak time, estimated bill.">Phir wohi pattern aglay 24 ghanton par laga kar forecast, peak time aur andazan bill batata hai.</li>
+      <li data-ur="Jitna zyada asal data denge, forecast utna behtar hoga." data-en="More real data means a better forecast.">Jitna zyada asal data denge, forecast utna behtar hoga.</li>
+    </ol>
+    <button id="how-start" class="primary" data-ur="Samajh gaya, forecast banao" data-en="Got it, make my forecast">Samajh gaya, forecast banao</button>
+  </div>
+</div>
 </body>
 </html>

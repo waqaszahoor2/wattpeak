@@ -143,7 +143,7 @@ function runPersonal(){
   document.querySelector('#answer').textContent=T[LANG].billAns(dailyUnits.toFixed(1),money(monthlyCost/30));
   localStorage.setItem('wattpeak-profile',JSON.stringify({country:document.querySelector('#country').value,rate,units:document.querySelector('#monthly-units').value,bill:document.querySelector('#monthly-bill').value,apps:readAppliances()}));
 }
-document.querySelector('#run').onclick=runPersonal;
+document.querySelector('#run').onclick=()=>showScreen(4);
 document.querySelector('#add-appliance').onclick=()=>{if(document.querySelectorAll('.appliance').length>=12)return;applianceRow('Fridge',150,24,0)};
 document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
   if(!LAST){runPersonal();if(!LAST)return}
@@ -347,10 +347,11 @@ function showScreen(n){
     if(show){s.classList.remove('screen-enter','screen-enter-back');void s.offsetWidth;s.classList.add(back?'screen-enter-back':'screen-enter')}
   });
   document.querySelectorAll('[data-dot]').forEach(d=>d.classList.toggle('active',+d.dataset.dot<=n));
-  const labels=LANG==='ur'?{1:'Bill aur maloomat',2:'Appliances',3:'Result'}:{1:'Bill and details',2:'Appliances',3:'Result'};
+  const labels=LANG==='ur'?{1:'Bill aur maloomat',2:'Appliances',3:'Forecast tayyar',4:'Result'}:{1:'Bill and details',2:'Appliances',3:'Ready',4:'Result'};
   document.querySelector('#screen-label').textContent=labels[n];
-  document.querySelector('#forecast').scrollIntoView({behavior:'smooth',block:'start'});
-  if(n===3)runPersonal();
+  document.body.classList.add('app-mode');
+  window.scrollTo({top:0,behavior:'instant'});
+  if(n===4)runPersonal();
 }
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showScreen(+b.dataset.goto));
 
@@ -412,3 +413,24 @@ document.querySelector('#set-theme')?.addEventListener('change',e=>applyTheme(e.
 })();
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+
+/* New-screen navigation: koi button neeche scroll nahi karega */
+(function(){
+  const slot=document.querySelector('#result-slot');
+  const result=document.querySelector('#personal-result');
+  if(slot&&result)slot.appendChild(result);
+  const start=e=>{e.preventDefault();showScreen(1)};
+  document.querySelector('#hero-start')?.addEventListener('click',start);
+  const popup=document.querySelector('#how-popup');
+  const openHow=e=>{e.preventDefault();popup.hidden=false;requestAnimationFrame(()=>popup.classList.add('open'))};
+  const closeHow=()=>{popup.classList.remove('open');setTimeout(()=>popup.hidden=true,450)};
+  document.querySelector('#how-open')?.addEventListener('click',openHow);
+  document.querySelector('#how-close')?.addEventListener('click',closeHow);
+  popup?.addEventListener('click',e=>{if(e.target===popup)closeHow()});
+  document.querySelector('#how-start')?.addEventListener('click',()=>{closeHow();showScreen(1)});
+  document.querySelector('#go-home')?.addEventListener('click',()=>{
+    document.body.classList.remove('app-mode');
+    window.scrollTo({top:0,behavior:'instant'});
+  });
+})();
