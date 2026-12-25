@@ -264,3 +264,11 @@ body.dark .model-wait-box{background:#0d1d33;color:#e8eef2}
 .wait-bar span{display:block;height:100%;width:40%;border-radius:999px;background:#d9a441;animation:waitBar 1.4s ease-in-out infinite}
 @keyframes waitBar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
 @media(prefers-reduced-motion:reduce){.wait-ring,.wait-bar span{animation:none!important}}
+
+/* Appliance remove cross: chhota, halka, bold nahi */
+.remove-btn{width:34px!important;height:34px!important;min-height:0!important;padding:0!important;border-radius:50%!important;background:transparent!important;border:1px solid rgba(148,163,184,.45)!important;color:#94a3b8!important;font-size:13px!important;font-weight:400!important;line-height:1;cursor:pointer;box-shadow:none!important;transition:all .4s ease;align-self:start}
+.remove-btn:hover{color:#f87171!important;border-color:rgba(248,113,113,.6)!important;background:rgba(248,113,113,.08)!important;transform:none}
+.remove-btn:active{transform:scale(.94)}
+.screen-progress{flex-wrap:wrap;row-gap:8px}
+.screen-progress .dot{flex:0 0 auto}
+.remove-btn{width:auto!important;height:30px!important;padding:0 14px!important;border-radius:999px!important;font-size:12.5px!important;font-weight:500!important;letter-spacing:.02em}

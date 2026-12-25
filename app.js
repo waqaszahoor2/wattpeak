@@ -57,7 +57,7 @@ function applianceRow(name='AC',watt=1500,hours=6,start=20){
   <label>Watt<input class="a-watt" type="number" min="0" value="${watt}"></label>
   <label>${LANG==='ur'?'Roz kitnay ghantay':'Hours per day'}<input class="a-hours" type="number" min="0" max="24" step="0.5" value="${hours}"></label>
   <label>${LANG==='ur'?'Shuru kis time (0-23)':'Start hour (0-23)'}<input class="a-start" type="number" min="0" max="23" value="${start}"></label>
-  <button type="button" aria-label="Remove">✕</button>`;
+  <button type="button" class="remove-btn" aria-label="Clear appliance" title="Clear">Clear</button>`;
   div.querySelector('.a-name').onchange=e=>{div.querySelector('.a-watt').value=e.target.selectedOptions[0].dataset.w};
   div.querySelector('button').onclick=()=>div.remove();
   document.querySelector('#appliances').appendChild(div);
@@ -146,6 +146,8 @@ function runPersonal(){
 document.querySelector('#run').onclick=()=>{
   const wait=document.querySelector('#model-wait');
   if(wait){wait.hidden=false;requestAnimationFrame(()=>wait.classList.add('open'))}
+  /* Model asal mein background mein kaam karta hai jab waiting popup dikh raha hai */
+  setTimeout(()=>{try{runPersonal();window.__WP_PRECOMPUTED=true}catch(e){window.__WP_PRECOMPUTED=false}},350);
   setTimeout(()=>{
     if(wait){wait.classList.remove('open');setTimeout(()=>wait.hidden=true,450)}
     showScreen(4);
@@ -358,7 +360,7 @@ function showScreen(n){
   document.querySelector('#screen-label').textContent=labels[n];
   document.body.classList.add('app-mode');
   window.scrollTo({top:0,behavior:'instant'});
-  if(n===4)runPersonal();
+  if(n===4){if(window.__WP_PRECOMPUTED){window.__WP_PRECOMPUTED=false}else runPersonal()}
 }
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showScreen(+b.dataset.goto));
 
