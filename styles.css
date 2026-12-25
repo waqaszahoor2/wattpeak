@@ -112,7 +112,8 @@ summary{cursor:pointer;padding:10px 0}
 .screen-nav{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
 .screen-nav .primary{flex:1;min-width:200px}
 
-#menu-btn{cursor:pointer;background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:10px;width:44px;height:44px;font-size:20px}
+#menu-btn{cursor:pointer;background:transparent;border:0;width:40px;height:40px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:8px}
+#menu-btn span{display:block;height:2px;background:#fff;border-radius:2px}
 #settings-panel{position:fixed;top:76px;right:18px;z-index:50;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px;width:min(300px,90vw);box-shadow:0 16px 40px rgba(0,0,0,.18)}
 #settings-panel h3{margin:0 0 12px}
 #settings-panel label{display:block;margin-bottom:12px;font-weight:600}
