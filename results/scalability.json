@@ -1,0 +1,57 @@
+{
+  "method": "Replicated copies of the same household (distinct household_id); throughput/resource measurement only, not independent observations.",
+  "results": [
+    {
+      "scale": 1,
+      "minute_records_streamed": 2075259,
+      "expected_minute_records": 2075259,
+      "hourly_feature_rows": 34157,
+      "load_and_scan_seconds": 0.15,
+      "feature_table_memory_mb": 8.99,
+      "peak_rss_mb_process": 642.2,
+      "random_forest_train_seconds": 18.217,
+      "random_forest_inference_10k_seconds": 0.0375,
+      "xgboost_train_seconds": 1.248,
+      "xgboost_inference_10k_seconds": 0.0068
+    },
+    {
+      "scale": 2,
+      "minute_records_streamed": 4150518,
+      "expected_minute_records": 4150518,
+      "hourly_feature_rows": 68314,
+      "load_and_scan_seconds": 0.452,
+      "feature_table_memory_mb": 17.98,
+      "peak_rss_mb_process": 642.2,
+      "random_forest_train_seconds": 36.404,
+      "random_forest_inference_10k_seconds": 0.0377,
+      "xgboost_train_seconds": 1.779,
+      "xgboost_inference_10k_seconds": 0.0703
+    },
+    {
+      "scale": 5,
+      "minute_records_streamed": 10376295,
+      "expected_minute_records": 10376295,
+      "hourly_feature_rows": 170785,
+      "load_and_scan_seconds": 0.874,
+      "feature_table_memory_mb": 44.95,
+      "peak_rss_mb_process": 921.7,
+      "random_forest_train_seconds": 74.326,
+      "random_forest_inference_10k_seconds": 0.0478,
+      "xgboost_train_seconds": 3.031,
+      "xgboost_inference_10k_seconds": 0.0061
+    },
+    {
+      "scale": 10,
+      "minute_records_streamed": 20752590,
+      "expected_minute_records": 20752590,
+      "hourly_feature_rows": 341570,
+      "load_and_scan_seconds": 1.546,
+      "feature_table_memory_mb": 89.91,
+      "peak_rss_mb_process": 1183.5,
+      "random_forest_train_seconds": 121.654,
+      "random_forest_inference_10k_seconds": 0.0733,
+      "xgboost_train_seconds": 6.79,
+      "xgboost_inference_10k_seconds": 0.0091
+    }
+  ]
+}
