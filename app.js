@@ -61,7 +61,7 @@ function applianceRow(name='AC',watt=1500,hours=6,start=20){
   div.querySelector('button').onclick=()=>div.remove();
   document.querySelector('#appliances').appendChild(div);
 }
-function readAppliances(){return [...document.querySelectorAll('.appliance')].map(d=>({name:d.querySelector('.a-name').value,watt:+d.querySelector('.a-watt').value||0,hours:+d.querySelector('.a-hours').value||0,start:+d.querySelector('.a-start').value||0})).filter(a=>a.watt>0&&a.hours>0)}
+function readAppliances(){return [...document.querySelectorAll('.appliance')].map(d=>({name:d.querySelector('.a-name').value,watt:Math.max(0,+d.querySelector('.a-watt').value||0),hours:Math.min(24,Math.max(0,+d.querySelector('.a-hours').value||0)),start:((Math.floor(+d.querySelector('.a-start').value||0)%24)+24)%24})).filter(a=>a.watt>0&&a.hours>0)}
 function typicalShape(){return [0.45,0.4,0.38,0.36,0.38,0.5,0.7,0.85,0.8,0.7,0.65,0.7,0.8,0.75,0.7,0.7,0.8,0.95,1.25,1.6,1.9,1.8,1.35,0.8]}
 function trainProfile(){
   if(csvRows.length>=24){
@@ -73,9 +73,9 @@ function trainProfile(){
   }
   const apps=readAppliances();
   const shape=typicalShape();
-  const rate=+document.querySelector('#rate').value||0;
-  let monthlyUnits=+document.querySelector('#monthly-units').value||0;
-  const monthlyBill=+document.querySelector('#monthly-bill').value||0;
+  const rate=Math.max(0,+document.querySelector('#rate').value||0);
+  let monthlyUnits=Math.max(0,+document.querySelector('#monthly-units').value||0);
+  const monthlyBill=Math.max(0,+document.querySelector('#monthly-bill').value||0);
   if(!monthlyUnits&&monthlyBill&&rate>0)monthlyUnits=monthlyBill/rate;
   const applianceDailyKwh=apps.reduce((s,a)=>s+a.watt*a.hours/1000,0);
   const dailyTarget=monthlyUnits?monthlyUnits/30:applianceDailyKwh;
@@ -93,7 +93,7 @@ function runPersonal(){
   const box=document.querySelector('#personal-result');box.hidden=false;
   if(!trained){document.querySelector('#answer').textContent=T[LANG].need;document.querySelector('#personal-cards').innerHTML='';return}
   const cur=COUNTRIES[document.querySelector('#country').value].cur;
-  const rate=+document.querySelector('#rate').value||0;
+  const rate=Math.max(0,+document.querySelector('#rate').value||0);
   const now=new Date(),startHour=(now.getHours()+1)%24;
   const next24=Array.from({length:24},(_,i)=>({hour:(startHour+i)%24,kw:trained.profile[(startHour+i)%24]}));
   const dailyUnits=next24.reduce((s,r)=>s+r.kw,0);
@@ -133,11 +133,14 @@ document.querySelector('#country').onchange=e=>{
 document.querySelector('#csv').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
   const text=await file.text();csvRows=[];
-  text.split(/\r?\n/).slice(1).forEach(line=>{
+  const lines=text.split(/\r?\n/);const header=(lines[0]||'').toLowerCase();
+  const dailyUnitsCsv=header.includes('units');
+  lines.slice(1).forEach(line=>{
     const parts=line.split(',').map(s=>s.trim());if(parts.length<2)return;
-    const val=parseFloat(parts[1]);if(!isFinite(val))return;
+    const val=parseFloat(parts[1]);if(!isFinite(val)||val<0)return;
     const d=new Date(parts[0]);
-    csvRows.push({hour:isNaN(d)?null:d.getHours(),kw:val});
+    if(dailyUnitsCsv){const shape=typicalShape();const s=shape.reduce((a,b)=>a+b,0);shape.forEach((v,h)=>csvRows.push({hour:h,kw:val*v/s}));}
+    else csvRows.push({hour:isNaN(d)?null:d.getHours(),kw:val});
   });
   document.querySelector('#csv-status').textContent=csvRows.length>=24
     ?(LANG==='ur'?`${csvRows.length} readings mil gayi. Ab "Mera forecast banao" dabayen — system in par train hoga.`:`${csvRows.length} readings loaded. Press "Make my forecast" — the system will train on them.`)

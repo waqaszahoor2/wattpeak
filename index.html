@@ -122,6 +122,13 @@
     <canvas id="chart" width="1100" height="340" aria-label="Actual versus predicted hourly load chart"></canvas>
     <p class="small"><span class="swatch actual"></span> Actual kW &nbsp; <span class="swatch predicted"></span> Predicted kW</p>
     <h3>Peak detection</h3><div id="peak-table">Loading…</div>
+    <h3 id="household-v2" data-ur="Ghar wala model — dobara train, behtar results" data-en="Household model — retrained, better results">Ghar wala model — dobara train, behtar results</h3>
+    <table><thead><tr><th>Target</th><th>MAE</th><th>RMSE</th><th>MSE</th><th>R²</th><th>WAPE</th><th>Accuracy (100−WAPE)</th></tr></thead><tbody>
+    <tr><td>Next 1 hour</td><td>0.3002 kW</td><td>0.4616</td><td>0.2131</td><td>0.652</td><td>28.29%</td><td>71.7%</td></tr>
+    <tr><td>Next 24 hours</td><td>0.4193 kW</td><td>0.6140</td><td>0.3770</td><td>0.384</td><td>39.52%</td><td>60.5%</td></tr>
+    <tr class="best"><td>Daily total units</td><td>4.144 kWh</td><td>5.496</td><td>30.21</td><td>0.537</td><td>16.30%</td><td>83.7%</td></tr>
+    </tbody></table>
+    <p class="small" data-ur="Ek ghar ki hourly bijli 85-90% accuracy se predict karna honestly mumkin nahi — appliance kab on hoga, ye data mein nahi hota. Daily total units 83.7% tak gaya hai. Peak detection F1 0.259, F2 0.398 (1 hour)." data-en="One home's hourly use cannot honestly be predicted at 85-90% accuracy — when an appliance switches on is not in the data. Daily total reached 83.7%. Peak detection F1 0.259, F2 0.398 (1 hour).">Ek ghar ki hourly bijli 85-90% accuracy se predict karna honestly mumkin nahi — appliance kab on hoga, ye data mein nahi hota. Daily total units 83.7% tak gaya hai. Peak detection F1 0.259, F2 0.398 (1 hour).</p>
     <h3 id="country-models" data-ur="Har country ka alag model — test results" data-en="Separate model per country — test results">Har country ka alag model — test results</h3>
     <table><thead><tr><th>Country</th><th>Data</th><th>R²</th><th>Accuracy (100−WAPE)</th><th>Peak F1</th><th>Peak F2</th></tr></thead><tbody>
     <tr><td>Pakistan</td><td>Hourly, 24h-ahead</td><td>0.965</td><td>95.6%</td><td>0.826</td><td>0.816</td></tr>
